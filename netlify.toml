@@ -1,0 +1,4 @@
+# Career Compass · Netlify configuration
+[build]
+  publish = "."
+  functions = "netlify/functions"

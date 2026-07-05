@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Compass · Discovery System for HSC Science (India)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4eee1;
+    --paper-2:#ece3d1;
+    --paper-3:#e4d9c2;
+    --ink:#191510;
+    --muted:#6f6557;
+    --line:#191510;
+    --accent:#c5462f;      /* vermilion */
+    --accent-2:#16544a;    /* deep pine */
+    --accent-3:#caa23a;    /* ochre */
+    --r:4px;
+    --display:"Fraunces",serif;
+    --sans:"Hanken Grotesk",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* grain overlay */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+    opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--accent);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+  .kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:var(--accent)}
+
+  /* ---------- Masthead ---------- */
+  header.mast{
+    position:sticky;top:0;z-index:200;
+    background:var(--paper);
+    border-bottom:1.5px solid var(--line);
+  }
+  .mast-row{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em}
+  .brand .mark{
+    width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;
+    display:grid;place-items:center;position:relative;flex:none;
+  }
+  .brand .mark::before{content:"";position:absolute;width:2px;height:11px;background:var(--accent);transform:rotate(35deg);top:5px}
+  .brand .mark::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--ink);bottom:5px;right:6px}
+  nav.top{display:flex;gap:2px;align-items:center}
+  nav.top a{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:8px 11px;color:var(--muted);border-radius:var(--r);transition:.2s}
+  nav.top a:hover{color:var(--ink)}
+  nav.top a.active{color:var(--paper);background:var(--ink)}
+  .burger{display:none;font-family:var(--mono);font-size:11px;border:1.5px solid var(--ink);padding:7px 12px;border-radius:var(--r);text-transform:uppercase;letter-spacing:.1em;cursor:pointer;background:none}
+  @media(max-width:920px){
+    nav.top{position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1.5px solid var(--line);padding:8px;display:none}
+    nav.top.open{display:flex}
+    nav.top a{padding:11px}
+    .burger{display:block}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:72px 0 56px;border-bottom:1.5px solid var(--line);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;right:-160px;top:-120px;width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(197,70,47,.16),transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,rgba(22,84,74,.14),transparent 62%);
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .hero .tagrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+  .hero h1{
+    font-family:var(--display);font-weight:600;line-height:.96;letter-spacing:-.025em;
+    font-size:clamp(44px,8.4vw,104px);max-width:14ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lede{margin-top:26px;max-width:60ch;font-size:clamp(16px,1.8vw,20px);color:#332c22}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .btn{
+    font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:12px;
+    padding:14px 22px;border:1.5px solid var(--ink);border-radius:var(--r);cursor:pointer;background:none;
+    transition:.18s;display:inline-flex;align-items:center;gap:9px;
+  }
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .hero .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:48px;border-top:1.5px solid var(--line);padding-top:22px}
+  .stat .n{font-family:var(--display);font-size:40px;font-weight:600;line-height:1;color:var(--accent-2)}
+  .stat .l{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-top:6px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- Section frame ---------- */
+  section.blk{padding:74px 0;border-bottom:1.5px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.2em}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;line-height:1;margin-top:8px;max-width:18ch}
+  .sec-head p{max-width:46ch;color:#3a3328}
+
+  /* ---------- Index / contents ---------- */
+  .idx{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--line)}
+  .idx .cell{padding:22px;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transition:.2s;cursor:default}
+  .idx .cell:nth-child(3n){border-right:none}
+  .idx .cell:hover{background:var(--paper-2)}
+  .idx .cell .c-n{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .idx .cell h3{font-family:var(--display);font-size:20px;font-weight:600;margin:7px 0 5px;letter-spacing:-.01em}
+  .idx .cell p{font-size:13.5px;color:var(--muted)}
+  @media(max-width:820px){.idx{grid-template-columns:1fr}.idx .cell{border-right:none}}
+
+  /* ---------- Career explorer ---------- */
+  .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .search{flex:1;min-width:220px;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:0 14px;background:var(--paper)}
+  .search input{border:none;background:none;outline:none;font-family:var(--sans);font-size:15px;padding:13px 8px;width:100%;color:var(--ink)}
+  .search svg{flex:none}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px}
+  .chip{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 12px;border:1.5px solid var(--line);border-radius:40px;cursor:pointer;transition:.16s;background:var(--paper);white-space:nowrap}
+  .chip:hover{background:var(--paper-3)}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{
+    border:1.5px solid var(--line);border-radius:var(--r);padding:20px;background:var(--paper);
+    display:flex;flex-direction:column;gap:10px;transition:.2s;cursor:pointer;position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:.25s}
+  .card:hover{transform:translateY(-3px);box-shadow:6px 8px 0 rgba(25,21,16,.9)}
+  .card:hover::before{transform:scaleY(1)}
+  .card .cat{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-2)}
+  .card h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.05}
+  .card .blurb{font-size:13.5px;color:#46402f;flex:1}
+  .card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .tag{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:30px;background:var(--paper-3)}
+  .tag.sal{background:var(--accent-2);color:var(--paper)}
+  .tag.dem{background:var(--accent);color:var(--paper)}
+  .empty{padding:48px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+  .count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;text-transform:uppercase;letter-spacing:.1em}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:500;background:rgba(25,21,16,.55);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px)}
+  .modal.open{display:flex}
+  .modal .box{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);max-width:560px;width:100%;max-height:86vh;overflow:auto;box-shadow:10px 12px 0 rgba(25,21,16,.9)}
+  .modal .box .top{padding:24px 24px 18px;border-bottom:1.5px solid var(--line);position:sticky;top:0;background:var(--paper)}
+  .modal .box .top .cat{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+  .modal .box h3{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+  .modal .box .body{padding:22px 24px 26px}
+  .modal dl{display:grid;grid-template-columns:120px 1fr;gap:0;margin-top:6px}
+  .modal dt{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);padding:11px 0;border-top:1px solid rgba(25,21,16,.16)}
+  .modal dd{padding:11px 0;border-top:1px solid rgba(25,21,16,.16);font-size:14.5px}
+  .modal .close{position:absolute;right:18px;top:18px;border:1.5px solid var(--ink);background:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+  .modal .close:hover{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+  /* ---------- Assessment ---------- */
+  .assess{border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper-2);overflow:hidden}
+  .assess .a-top{padding:24px 26px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .assess .a-top h3{font-family:var(--display);font-size:24px;font-weight:600}
+  .progress{height:8px;background:var(--paper-3);border:1.5px solid var(--line);border-radius:40px;overflow:hidden;width:200px}
+  .progress span{display:block;height:100%;background:var(--accent);width:0;transition:.3s}
+  .q-area{padding:30px 26px;min-height:230px}
+  .q-num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+  .q-text{font-family:var(--display);font-size:clamp(22px,3.4vw,30px);font-weight:500;letter-spacing:-.01em;margin:12px 0 26px;max-width:24ch;line-height:1.1}
+  .likert{display:flex;gap:10px;flex-wrap:wrap}
+  .lk{flex:1;min-width:90px;border:1.5px solid var(--line);border-radius:var(--r);padding:16px 10px;text-align:center;cursor:pointer;transition:.16s;background:var(--paper)}
+  .lk:hover{background:var(--ink);color:var(--paper)}
+  .lk .v{font-family:var(--display);font-size:26px;font-weight:600;display:block}
+  .lk .t{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px;display:block;opacity:.8}
+  .a-nav{padding:18px 26px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+  .mini{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:none;border:1.5px solid var(--line);padding:10px 16px;border-radius:var(--r);cursor:pointer;transition:.16s}
+  .mini:hover{background:var(--ink);color:var(--paper)}
+  .mini:disabled{opacity:.35;cursor:not-allowed}
+  /* results */
+  .results{padding:30px 26px;display:none}
+  .results.show{display:block}
+  .code-line{font-family:var(--display);font-size:clamp(24px,4vw,38px);font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+  .code-line b{color:var(--accent)}
+  .bars{margin:24px 0 8px}
+  .bar{display:flex;align-items:center;gap:14px;margin-bottom:11px}
+  .bar .nm{width:130px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;flex:none;text-align:right}
+  .bar .track{flex:1;height:18px;background:var(--paper-3);border:1.5px solid var(--line);border-radius:30px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--accent-2);width:0;transition:.9s cubic-bezier(.2,.7,.2,1);border-radius:30px}
+  .bar.top3 .fill{background:var(--accent)}
+  .bar .pc{width:42px;font-family:var(--mono);font-size:11px;flex:none}
+  .recos{margin-top:30px}
+  .recos h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .reco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.reco-grid{grid-template-columns:1fr}.bar .nm{width:96px}}
+  .reco{border:1.5px solid var(--line);border-radius:var(--r);padding:15px;background:var(--paper);cursor:pointer;transition:.18s}
+  .reco:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+  .reco .fit{font-family:var(--display);font-size:30px;font-weight:600;color:var(--accent);line-height:1}
+  .reco:hover .fit{color:var(--accent-3)}
+  .reco h5{font-family:var(--display);font-size:17px;font-weight:600;margin:6px 0 3px;letter-spacing:-.01em}
+  .reco .rc{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+
+  /* ---------- Method cards (accordion) ---------- */
+  .acc{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .acc .item{border-bottom:1.5px solid var(--line)}
+  .acc .item:last-child{border-bottom:none}
+  .acc .head{padding:20px 22px;display:flex;align-items:center;gap:18px;cursor:pointer;transition:.18s;background:var(--paper)}
+  .acc .head:hover{background:var(--paper-2)}
+  .acc .head .ix{font-family:var(--mono);font-size:12px;color:var(--accent);flex:none}
+  .acc .head h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em;flex:1}
+  .acc .head .pl{font-family:var(--display);font-size:26px;transition:.25s;flex:none}
+  .acc .item.open .pl{transform:rotate(45deg);color:var(--accent)}
+  .acc .panel{max-height:0;overflow:hidden;transition:max-height .35s ease;background:var(--paper)}
+  .acc .panel .inner{padding:4px 22px 24px;color:#3a3328;font-size:14.5px}
+  .acc .panel .inner p{margin-bottom:12px}
+  .acc .panel .inner strong{color:var(--ink)}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .pill{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:6px 11px;border:1.5px solid var(--line);border-radius:30px}
+  .wtable{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+  .wtable th,.wtable td{text-align:left;padding:9px 10px;border:1px solid rgba(25,21,16,.18)}
+  .wtable th{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;background:var(--paper-2)}
+  .wtable td:last-child{font-family:var(--mono);color:var(--accent)}
+
+  /* ---------- Two-col report blocks ---------- */
+  .duo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.duo{grid-template-columns:1fr}}
+  .rblock{border:1.5px solid var(--line);border-radius:var(--r);padding:24px;background:var(--paper)}
+  .rblock .rl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+  .rblock h3{font-family:var(--display);font-size:23px;font-weight:600;margin:8px 0 12px;letter-spacing:-.01em}
+  .rblock ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .rblock li{font-size:13.5px;padding-left:18px;position:relative;color:#3a3328}
+  .rblock li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;background:var(--accent);border-radius:50%}
+
+  /* future ticker strip */
+  .future-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--line)}
+  @media(max-width:900px){.future-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.future-grid{grid-template-columns:1fr}}
+  .fcell{padding:22px;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transition:.2s}
+  .future-grid .fcell:hover{background:var(--accent-2);color:var(--paper)}
+  .fcell h3{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  .fcell p{font-size:12.5px;opacity:.85}
+  .fcell .arrow{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:10px;display:block}
+  .future-grid .fcell:hover .arrow{color:var(--accent-3)}
+
+  /* ---------- Footer ---------- */
+  footer{padding:54px 0 40px;background:var(--ink);color:var(--paper)}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  footer .brand{color:var(--paper)}
+  footer .brand .mark{border-color:var(--paper)}
+  footer .brand .mark::after{background:var(--paper)}
+  footer p{max-width:42ch;color:#cfc4b2;font-size:13.5px;margin-top:14px}
+  footer .disc{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#8a8170;margin-top:24px;max-width:64ch;line-height:1.7;text-transform:none}
+  footer .cols{display:flex;gap:48px;flex-wrap:wrap}
+  footer .col h5{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-3);margin-bottom:12px}
+  footer .col a{display:block;color:#cfc4b2;font-size:13.5px;padding:4px 0;transition:.16s}
+  footer .col a:hover{color:var(--paper)}
+
+  /* ===================================================================
+     EXTENDED COMPONENTS — assessment, results, roadmap, parents, action
+     (built on the existing token system; no new palette)
+     =================================================================== */
+
+  /* ---- shared section intro pills ---- */
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--line);padding:6px 10px;border-radius:var(--r);color:var(--muted)}
+
+  /* ---- Assessment shell ---- */
+  .assess{border:1.5px solid var(--line);background:var(--paper-2);border-radius:var(--r);overflow:hidden}
+  .assess-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+  .assess-top h3{font-family:var(--display);font-weight:600;font-size:22px}
+  .phase-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+  .progress{flex:1;min-width:160px;height:6px;background:var(--paper-3);border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+  .progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+  .q-area{padding:34px 22px 10px}
+  .q-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .q-text{font-family:var(--display);font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.2;max-width:24ch;margin-bottom:26px}
+
+  /* likert */
+  .likert{display:flex;gap:10px;flex-wrap:wrap}
+  .lk{flex:1;min-width:92px;border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r);padding:16px 10px;text-align:center;cursor:pointer;transition:.14s}
+  .lk:hover{transform:translateY(-2px)}
+  .lk .lk-ico{font-family:var(--display);font-size:22px;line-height:1;color:var(--accent-2)}
+  .lk .lk-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .lk.sel{background:var(--accent);border-color:var(--accent)}
+  .lk.sel .lk-ico,.lk.sel .lk-lbl{color:var(--paper)}
+
+  /* this-or-that duo */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.duo{grid-template-columns:1fr}}
+  .duo .opt{border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r);padding:22px 20px;cursor:pointer;transition:.16s;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+  .duo .opt:hover{background:var(--ink);color:var(--paper)}
+  .duo .opt:hover .opt-k{color:var(--accent-3)}
+  .duo .opt-k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .duo .opt-t{font-family:var(--display);font-size:18px;font-weight:500;line-height:1.25}
+  .duo .opt.sel{background:var(--ink);color:var(--paper)}
+  .duo .opt.sel .opt-k{color:var(--accent-3)}
+
+  /* multi-select choice list */
+  .choices{display:flex;flex-direction:column;gap:10px}
+  .choice{border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:.14s;display:flex;align-items:center;gap:12px}
+  .choice:hover{background:var(--paper-3)}
+  .choice .box{width:18px;height:18px;border:1.5px solid var(--line);border-radius:3px;flex:none;display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+  .choice.sel{background:var(--accent-2);border-color:var(--accent-2);color:var(--paper)}
+  .choice.sel .box{background:var(--paper);color:var(--accent-2)}
+  .choice .c-t{font-size:15px}
+  .multi-hint{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+
+  /* slider */
+  .slide-wrap{padding:8px 4px 4px}
+  .slide-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  input[type=range].sl{width:100%;-webkit-appearance:none;appearance:none;height:3px;background:var(--line);border-radius:99px;outline:none}
+  input[type=range].sl::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:1.5px solid var(--ink);cursor:pointer}
+  input[type=range].sl::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--accent);border:1.5px solid var(--ink);cursor:pointer}
+  .slide-val{text-align:center;font-family:var(--display);font-size:30px;font-weight:600;color:var(--accent-2);margin-top:14px}
+
+  .a-nav{display:flex;gap:10px;padding:14px 22px 20px;border-top:1.5px solid var(--line);margin-top:14px;flex-wrap:wrap}
+  .mini{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--line);background:none;padding:11px 16px;border-radius:var(--r);cursor:pointer;transition:.14s}
+  .mini:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+  .mini:disabled{opacity:.4;cursor:not-allowed}
+  .mini.go{background:var(--ink);color:var(--paper);margin-left:auto}
+  .mini.go:hover{background:var(--accent);border-color:var(--accent)}
+  .save-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center}
+
+  /* ---- Results dashboard ---- */
+  .results-wrap{display:none}
+  .results-wrap.show{display:block;animation:fadeUp .5s both}
+  .tabs{display:flex;gap:2px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:var(--r);padding:4px;background:var(--paper-2);margin-bottom:26px;position:sticky;top:66px;z-index:50}
+  .tab{flex:1;min-width:120px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:11px 8px;text-align:center;border-radius:var(--r);cursor:pointer;color:var(--muted);transition:.14s}
+  .tab:hover{color:var(--ink)}
+  .tab.on{background:var(--ink);color:var(--paper)}
+  .pane{display:none}
+  .pane.on{display:block;animation:fadeUp .4s both}
+
+  /* profile */
+  .summary-card{border:1.5px solid var(--line);background:var(--paper-2);border-radius:var(--r);padding:26px 24px;margin-bottom:24px}
+  .summary-card .arch{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.02em}
+  .summary-card .arch em{font-style:italic;color:var(--accent)}
+  .summary-card .arch-sub{margin-top:14px;max-width:60ch;color:#3a3328;font-size:15.5px}
+  .riasec-line{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .riasec-line .rc{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--accent-2);color:var(--accent-2);padding:6px 11px;border-radius:99px}
+
+  .trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:760px){.trait-grid{grid-template-columns:1fr}}
+  .trait-block{border:1.5px solid var(--line);border-radius:var(--r);padding:20px;background:var(--paper)}
+  .trait-block h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .bar{display:grid;grid-template-columns:128px 1fr 42px;align-items:center;gap:12px;margin-bottom:11px}
+  .bar .nm{font-size:13px;color:#3a3328}
+  .bar .track{height:8px;background:var(--paper-3);border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+  .bar .fill{height:100%;width:0;background:var(--accent-2);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .bar.top3 .fill{background:var(--accent)}
+  .bar .pc{font-family:var(--mono);font-size:12px;text-align:right;color:var(--muted)}
+
+  /* bipolar trait scale */
+  .bipolar{margin-bottom:16px}
+  .bipolar .bp-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .bipolar .bp-track{position:relative;height:8px;background:var(--paper-3);border:1.5px solid var(--line);border-radius:99px}
+  .bipolar .bp-dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--accent);border:1.5px solid var(--ink);transition:left .9s cubic-bezier(.2,.7,.2,1)}
+
+  /* matches */
+  .match{border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);margin-bottom:14px;overflow:hidden;transition:.16s}
+  .match-head{display:flex;align-items:center;gap:18px;padding:18px 20px;cursor:pointer}
+  .match .fit{font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--accent);width:54px;flex:none;text-align:center}
+  .match .fit small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--muted);margin-top:3px}
+  .match .mt{flex:1}
+  .match .mt h4{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.1}
+  .match .mt .mc{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .match .conf{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--line);padding:5px 9px;border-radius:99px;color:var(--accent-2)}
+  .match .chev{font-family:var(--mono);color:var(--muted);transition:.2s}
+  .match.open .chev{transform:rotate(90deg)}
+  .match-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .match-body .inner{padding:4px 20px 22px;border-top:1.5px solid var(--line)}
+  .why{margin:14px 0}
+  .why h5{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .why ul{list-style:none}
+  .why li{font-size:14px;padding:5px 0 5px 18px;position:relative;color:#3a3328}
+  .why li::before{content:"→";position:absolute;left:0;color:var(--accent-2)}
+  .match dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:12px}
+  .match dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+  .match dd{font-size:14px}
+  .match.caution{border-color:var(--accent-3)}
+  .match .flag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-3);margin-top:10px}
+
+  /* roadmap timeline */
+  .road-intro{max-width:60ch;color:#3a3328;margin-bottom:26px}
+  .yr-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .yr{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--line);padding:9px 14px;border-radius:var(--r);cursor:pointer;transition:.14s}
+  .yr.on{background:var(--ink);color:var(--paper)}
+  .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:26px}
+  .tl-node{position:relative;margin-bottom:26px}
+  .tl-node::before{content:"";position:absolute;left:-34px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--ink)}
+  .tl-node h4{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:4px}
+  .tl-node .tl-k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px}
+  .tl-list{list-style:none}
+  .tl-list li{font-size:14px;padding:5px 0 5px 18px;position:relative;color:#3a3328}
+  .tl-list li::before{content:"·";position:absolute;left:4px;color:var(--accent);font-weight:700}
+
+  /* parent dashboard */
+  .pcard{border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);padding:22px;margin-bottom:16px}
+  .pcard h4{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:6px}
+  .pcard .pk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .pcard p{color:#3a3328;font-size:14.5px;margin-bottom:8px}
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.dodont{grid-template-columns:1fr}}
+  .dd{border:1.5px solid var(--line);border-radius:var(--r);padding:16px}
+  .dd.do{border-color:var(--accent-2)}
+  .dd.dont{border-color:var(--accent)}
+  .dd h5{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .dd.do h5{color:var(--accent-2)}
+  .dd.dont h5{color:var(--accent)}
+  .dd ul{list-style:none}
+  .dd li{font-size:13.5px;padding:5px 0 5px 16px;position:relative;color:#3a3328}
+  .dd.do li::before{content:"✓";position:absolute;left:0;color:var(--accent-2)}
+  .dd.dont li::before{content:"✕";position:absolute;left:0;color:var(--accent)}
+  .invest-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--paper-3);font-size:14px}
+  .invest-row:last-child{border-bottom:none}
+  .invest-row b{color:var(--accent-2)}
+
+  /* action tracker */
+  .act-intro{max-width:60ch;color:#3a3328;margin-bottom:22px}
+  .act-group{border:1.5px solid var(--line);border-radius:var(--r);margin-bottom:14px;background:var(--paper);overflow:hidden}
+  .act-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--paper-2);border-bottom:1.5px solid var(--line)}
+  .act-group-head h4{font-family:var(--display);font-weight:600;font-size:17px}
+  .act-group-head .agk{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:12px 18px;border-bottom:1px solid var(--paper-3);cursor:pointer;transition:.12s}
+  .task:last-child{border-bottom:none}
+  .task:hover{background:var(--paper-2)}
+  .task .tbox{width:20px;height:20px;border:1.5px solid var(--line);border-radius:4px;flex:none;display:grid;place-items:center;font-family:var(--mono);font-size:13px;margin-top:1px}
+  .task.done .tbox{background:var(--accent-2);border-color:var(--accent-2);color:var(--paper)}
+  .task.done .tt{text-decoration:line-through;color:var(--muted)}
+  .task .tt{font-size:14.5px;color:#2c261d}
+  .act-meter{display:flex;align-items:center;gap:12px;margin:6px 0 22px}
+  .act-meter .track{flex:1;height:10px;background:var(--paper-3);border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+  .act-meter .fill{height:100%;width:0;background:var(--accent);transition:width .5s ease}
+  .act-meter .lab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* gate / empty state for results before assessment is done */
+  .gate{border:1.5px dashed var(--line);border-radius:var(--r);padding:40px 24px;text-align:center;background:var(--paper-2)}
+  .gate h3{font-family:var(--display);font-weight:600;font-size:24px;margin-bottom:10px}
+  .gate p{color:#3a3328;max-width:46ch;margin:0 auto 20px}
+
+  .reco-grid,.grid{}
+</style>
+<!-- one-tap PDF export -->
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+<style>
+  /* roadmap career picker */
+  .road-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .road-pick .rl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+  .road-select{font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:11px 14px;min-width:240px;max-width:100%;cursor:pointer}
+  .road-select:focus{outline:2px solid var(--accent)}
+  .road-chip{cursor:pointer;transition:.15s}
+  .road-chip:hover{background:var(--accent-2);color:var(--paper);border-color:var(--accent-2)}
+  .road-type{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:var(--accent-2);padding:6px 12px;border-radius:99px;margin-bottom:12px}
+  .road-note{font-size:13px;color:#3a3328;background:var(--paper-3);border-left:3px solid var(--accent-3);padding:10px 14px;border-radius:4px;margin:0 0 20px;line-height:1.55}
+  /* hide the paper-grain overlay while exporting so it doesn't muddy the PDF */
+  body.pdf-on::after{display:none !important}
+  /* clean fallback if someone uses the browser's own Ctrl/Cmd+P */
+  @media print{
+    header.mast,.hero,#careers,#assessment,#method,#ethics,footer,.tabs,#retake,#printBtn,.burger{display:none !important}
+    body::after{display:none !important}
+    section.blk{padding:14px 0;border:none}
+    .results-wrap{display:block !important}
+    .pane{display:block !important;break-inside:avoid;margin-bottom:18px}
+    .match-body{max-height:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== MASTHEAD ===== -->
+<header class="mast">
+  <div class="wrap mast-row">
+    <a href="#top" class="brand"><span class="mark"></span>Career&nbsp;Compass</a>
+    <button class="burger" id="burger">Menu</button>
+    <nav class="top" id="nav">
+      <a href="#careers">Careers</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#results">Profile</a>
+      <a href="#method">Method</a>
+      <a href="#ethics">Ethics</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="tagrow rv">
+      <span class="kicker">Career &amp; Life-Planning Platform</span>
+      <span class="mono" style="color:var(--muted)">India · After Class 12 Science · For students &amp; parents</span>
+    </div>
+    <h1 class="rv">Find the work you're <em>built</em> for — then build the path to it.</h1>
+    <p class="lede rv">A deep, adaptive assessment across seventeen dimensions of who you are — interests, personality, aptitude, drivers and learning style — matched against 100+ careers, from medicine and engineering to AI, design, the trades, freelancing and the creator economy. Then a real five-year roadmap, a parent dashboard, and an action plan you can actually work.</p>
+    <div class="cta rv">
+      <a href="#assessment" class="btn solid">Start the assessment →</a>
+      <a href="#careers" class="btn ghost">Browse careers</a>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><div class="n" id="statCareers">100+</div><div class="l">Careers mapped</div></div>
+      <div class="stat"><div class="n">17</div><div class="l">Assessment dimensions</div></div>
+      <div class="stat"><div class="n">22</div><div class="l">Career families</div></div>
+      <div class="stat"><div class="n">5-yr</div><div class="l">Personal roadmap</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAREERS EXPLORER ===== -->
+<section class="blk" id="careers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">01 — Landscape</div>
+        <h2>Explore every pathway.</h2>
+      </div>
+      <p>Beyond the obvious eight. Filter by field, or search by what you're curious about — each card opens a full profile with skills, exams, colleges, salary and outlook.</p>
+    </div>
+    <div class="search-row" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+      <div class="search-box" style="flex:1;min-width:240px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:var(--r);padding:12px 16px;background:var(--paper-2)">
+        <span class="mono" style="color:var(--muted)">⌕</span>
+        <input type="text" id="search" placeholder="Search careers — e.g. data, design, doctor, trade…" style="flex:1;border:none;background:none;font-family:var(--sans);font-size:15px;outline:none;color:var(--ink)">
+      </div>
+      <span class="count mono" id="count" style="color:var(--muted)"></span>
+    </div>
+    <div class="chips rv" id="chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px"></div>
+    <div class="grid" id="cardGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px"></div>
+    <div class="empty" id="empty" style="display:none;padding:30px;text-align:center;color:var(--muted)">No careers match — try a different filter.</div>
+  </div>
+</section>
+
+<!-- ===== ASSESSMENT ===== -->
+<section class="blk" id="assessment">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">02 — Discover</div>
+        <h2>One assessment. The whole you.</h2>
+      </div>
+      <p>Roughly 8–10 minutes. It moves through five phases — interests, personality, drivers, learning style, and a short aptitude self-check — then probes your most distinctive traits. Honest beats impressive: there are no right answers.</p>
+    </div>
+
+    <div class="assess" id="assessShell">
+      <div class="assess-top">
+        <h3 id="aTitle">Your assessment</h3>
+        <span class="phase-tag" id="phaseTag">Phase 1 · Interests</span>
+        <div class="progress"><span id="prog"></span></div>
+      </div>
+      <div class="q-area" id="qArea">
+        <div class="q-num" id="qNum">Question 1</div>
+        <div class="q-text" id="qText">—</div>
+        <div id="inputZone"></div>
+      </div>
+      <div class="a-nav" id="aNav">
+        <button class="mini" id="backBtn" disabled>← Back</button>
+        <button class="mini" id="resetBtn">Reset</button>
+        <span class="save-note" id="saveNote">Progress saved on this device</span>
+        <button class="mini go" id="nextBtn">Skip →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS DASHBOARD ===== -->
+<section class="blk" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">03 — Profile</div>
+        <h2>Your profile &amp; plan.</h2>
+      </div>
+      <p>Everything the assessment learned about you, the careers that fit and <em>why</em>, a five-year roadmap, a parent view, and a working action plan.</p>
+    </div>
+
+    <div id="gate" class="gate">
+      <h3>Your profile unlocks after the assessment</h3>
+      <p>Answer the questions above and your full profile, career matches, roadmap and action plan will appear right here.</p>
+      <a href="#assessment" class="btn solid">Take the assessment →</a>
+    </div>
+
+    <div class="results-wrap" id="resultsWrap">
+      <div class="tabs" id="tabs">
+        <div class="tab on" data-pane="pProfile">Profile</div>
+        <div class="tab" data-pane="pMatches">Career matches</div>
+        <div class="tab" data-pane="pRoad">5-year roadmap</div>
+        <div class="tab" data-pane="pParent">Parent view</div>
+        <div class="tab" data-pane="pAction">Action plan</div>
+      </div>
+
+      <div class="pane on" id="pProfile"></div>
+      <div class="pane" id="pMatches"></div>
+      <div class="pane" id="pRoad"></div>
+      <div class="pane" id="pParent"></div>
+      <div class="pane" id="pAction"></div>
+
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn ghost" id="retake">Retake assessment ↺</button>
+        <button class="btn ghost" id="printBtn">Download PDF ⤓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METHOD ===== -->
+<section class="blk" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">04 — Method</div>
+        <h2>How the matching works.</h2>
+      </div>
+      <p>No black box. The engine is explainable by design — here's exactly what it measures and how it scores.</p>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<!-- ===== ETHICS ===== -->
+<section class="blk" id="ethics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">05 — Principles</div>
+        <h2>Fair, private, human-led.</h2>
+      </div>
+      <p>A tool to widen options, never to fence anyone in.</p>
+    </div>
+    <div class="idx">
+      <div class="cell"><div class="mono" style="color:var(--accent)">A guide, not a verdict</div><p style="margin-top:10px;color:#3a3328;font-size:14.5px">Results open doors and surface options you hadn't considered — they never rule a person out of a path they want.</p></div>
+      <div class="cell"><div class="mono" style="color:var(--accent)">Private by default</div><p style="margin-top:10px;color:#3a3328;font-size:14.5px">Answers stay on your device. Nothing is uploaded, sold or shared. Clear it any time.</p></div>
+      <div class="cell"><div class="mono" style="color:var(--accent)">Built for Indian students</div><p style="margin-top:10px;color:#3a3328;font-size:14.5px">Exams, colleges, salary bands and routes are framed for the Indian context, after Class 12 Science.</p></div>
+      <div class="cell"><div class="mono" style="color:var(--accent)">Bias-aware</div><p style="margin-top:10px;color:#3a3328;font-size:14.5px">No gendered steering, no prestige bias. Trades, the arts and entrepreneurship sit beside medicine and engineering.</p></div>
+      <div class="cell"><div class="mono" style="color:var(--accent)">Human in the loop</div><p style="margin-top:10px;color:#3a3328;font-size:14.5px">Designed to start a conversation with a counsellor, mentor or parent — not to replace one.</p></div>
+      <div class="cell"><div class="mono" style="color:var(--accent)">Honest about limits</div><p style="margin-top:10px;color:#3a3328;font-size:14.5px">A snapshot of today. People grow. Retake it in a year and expect it to move.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#top" class="brand"><span class="mark"></span>Career&nbsp;Compass</a>
+      <p>A career &amp; life-planning platform for Indian students after Class 12 Science — and the parents and counsellors guiding them.</p>
+      <div class="disc">Career Compass is a guidance aid, not a substitute for professional counselling, medical/psychological assessment, or admissions advice. Salary bands and outlooks are indicative and change with the market. Use results as a starting point for a real conversation.</div>
+    </div>
+    <div class="cols">
+      <div class="col"><h5>Explore</h5><a href="#careers">Careers</a><a href="#assessment">Assessment</a><a href="#results">Profile</a></div>
+      <div class="col"><h5>Understand</h5><a href="#method">Method</a><a href="#ethics">Ethics</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CAREER MODAL ===== -->
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="top">
+      <button class="close" id="modalClose">×</button>
+      <div class="cat" id="mCat">—</div>
+      <h3 id="mName">—</h3>
+    </div>
+    <div class="body">
+      <p id="mBlurb" style="font-size:15px;color:#3a3328;margin:0 0 4px"></p>
+      <dl id="mDl"></dl>
+    </div>
+  </div>
+</div>
+<script>
+/* ====================================================================
+   CAREER COMPASS — engine
+   Axes (per user & per career), 0–100:
+   ana analytical · cre creative · soc people · han hands-on
+   ent enterprising · str structured · rsk risk-comfort
+   ind independence · led leadership · imp impact/purpose
+   ==================================================================== */
+const AX = ["ana","cre","soc","han","ent","str","rsk","ind","led","imp"];
+const AXLBL = {ana:"Analytical",cre:"Creative",soc:"People-focused",han:"Hands-on",ent:"Enterprising",str:"Structured",rsk:"Risk-comfort",ind:"Independent",led:"Leadership",imp:"Purpose-driven"};
+
+const CATS = {
+  A:"Engineering & Technology", B:"Medical & Healthcare", C:"Biotech & Life Sciences",
+  D:"AI & Data Science", E:"Computer Science & Software", F:"Space, Aviation & Aerospace",
+  G:"Research & Academia", H:"Commerce & Management", I:"Design & Creative",
+  J:"Architecture & Planning", K:"Defence & Government", L:"Entrepreneurship & Startups",
+  M:"Finance & Quant", N:"Environment & Sustainability", O:"Psychology & Behavioural",
+  P:"Law & Public Policy", Q:"Media, Comms & Content", R:"Skilled Trades & Crafts",
+  S:"Creator Economy", T:"Freelance & Independent", U:"Hospitality, Travel & Sport",
+  V:"Emerging & Hybrid"
+};
+const DOMAINS = {
+  technology:"Technology", healthcare:"Healthcare", research:"Research", business:"Business",
+  leadership:"Leadership", design:"Design", communication:"Communication", education:"Education",
+  publicservice:"Public Service", entrepreneurship:"Entrepreneurship", creativity:"Creativity", socialimpact:"Social Impact"
+};
+
+/* v:[ana,cre,soc,han,ent,str,rsk,ind,led,imp] */
+const CAREERS = [
+/* A — Engineering & Technology */
+{n:"Computer Science Engineer",c:"A",v:[90,55,30,40,45,55,45,55,40,40],b:"Designs the software and systems behind apps, AI and the web.",sk:"Coding, logic, abstraction",tr:"Analytical, persistent",dg:"B.Tech CSE",ex:"JEE Main/Adv, BITSAT",co:"IITs, BITS, IIITs, NITs",sal:"6 → 25+ LPA",dem:"Very high",gr:"Steep",dm:["technology","research"]},
+{n:"Mechanical Engineer",c:"A",v:[80,45,30,80,35,65,35,40,35,35],b:"Builds the machines, engines and manufacturing behind the physical world.",sk:"Physics, CAD, problem-solving",tr:"Practical, structured",dg:"B.Tech Mechanical",ex:"JEE, state CETs",co:"IITs, NITs, COEP, VJTI",sal:"3.5 → 12 LPA",dem:"Stable",gr:"Moderate",dm:["technology","design"]},
+{n:"Electronics & Comm. Engineer",c:"A",v:[82,45,28,70,35,68,35,42,32,35],b:"Works on circuits, embedded systems, semiconductors and EVs.",sk:"Circuit analysis, math",tr:"Detail-oriented",dg:"B.Tech ECE",ex:"JEE, state CETs",co:"IITs, NITs, DTU",sal:"4 → 14 LPA",dem:"Rising",gr:"High",dm:["technology","research"]},
+{n:"Civil Engineer",c:"A",v:[70,45,40,75,40,70,35,40,45,55],b:"Designs and builds infrastructure — roads, bridges, buildings, water.",sk:"Structures, site sense",tr:"Methodical",dg:"B.Tech Civil",ex:"JEE, state CETs",co:"IITs, NITs, COEP",sal:"3.5 → 12 LPA",dem:"Stable",gr:"Moderate",dm:["technology","socialimpact"]},
+{n:"Robotics & Mechatronics Engineer",c:"A",v:[85,65,30,75,45,55,55,50,40,40],b:"Creates automated machines blending hardware, software and AI.",sk:"Cross-disciplinary, coding",tr:"Inventive",dg:"B.Tech Mechatronics",ex:"JEE, state CETs",co:"IITs, VIT, Manipal",sal:"5 → 18 LPA",dem:"Rising fast",gr:"Steep",dm:["technology","creativity"]},
+{n:"Chemical Engineer",c:"A",v:[80,45,30,65,40,68,35,40,38,45],b:"Turns raw materials into fuels, materials, pharma and food at scale.",sk:"Process design, chemistry",tr:"Systematic",dg:"B.Tech Chemical",ex:"JEE, state CETs",co:"IITs, ICT, NITs",sal:"4 → 14 LPA",dem:"Stable",gr:"Moderate-high",dm:["technology","research"]},
+
+/* B — Medical & Healthcare */
+{n:"Doctor (MBBS → MD/MS)",c:"B",v:[78,35,80,55,30,70,30,40,55,85],b:"Diagnoses and treats patients across specialities.",sk:"Memory, empathy, stamina",tr:"Caring, resilient",dg:"MBBS + PG",ex:"NEET-UG; NEET-PG",co:"AIIMS, MAMC, CMC Vellore, AFMC",sal:"6 → 30+ LPA",dem:"Very high",gr:"High, long runway",dm:["healthcare","research"]},
+{n:"Dentist (BDS)",c:"B",v:[65,45,70,80,35,65,30,55,45,70],b:"Diagnoses and treats oral health; can run a private practice.",sk:"Dexterity, care",tr:"Precise, patient",dg:"BDS → MDS",ex:"NEET-UG",co:"Govt dental colleges, Manipal",sal:"4 → 18 LPA",dem:"High",gr:"High",dm:["healthcare","entrepreneurship"]},
+{n:"Pharma Scientist",c:"B",v:[80,40,35,55,35,72,30,45,35,65],b:"Researches, formulates and tests medicines.",sk:"Chemistry, rigour",tr:"Detail-oriented",dg:"B.Pharm / Pharm.D",ex:"NEET/state, GPAT",co:"NIPER, ICT, Jamia Hamdard",sal:"3 → 12 LPA",dem:"Rising",gr:"High",dm:["healthcare","research"]},
+{n:"Physiotherapist",c:"B",v:[55,40,80,75,35,55,30,55,40,80],b:"Restores movement and function through hands-on rehabilitation.",sk:"Anatomy, manual skill",tr:"Encouraging",dg:"BPT → MPT",ex:"NEET / CUET / state",co:"AIIMS, JIPMER, MAHE",sal:"3 → 12 LPA",dem:"Rising fast",gr:"High",dm:["healthcare","socialimpact"]},
+{n:"Public Health / Epidemiology",c:"B",v:[78,40,60,30,40,60,35,45,55,85],b:"Protects population health and shapes health policy.",sk:"Data, communication",tr:"Mission-driven",dg:"B.Sc / MPH track",ex:"CUET / univ",co:"PGIMER, IIPH, TISS",sal:"4 → 15 LPA",dem:"Rising fast",gr:"High",dm:["healthcare","socialimpact"]},
+{n:"Nursing",c:"B",v:[50,30,85,70,30,65,25,40,40,85],b:"Front-line patient care with strong global demand.",sk:"Compassion, multitasking",tr:"Steady, kind",dg:"B.Sc Nursing",ex:"NEET, AIIMS, CUET",co:"AIIMS, CMC, AFMC",sal:"3 → 10 LPA",dem:"Very high",gr:"High",dm:["healthcare","education"]},
+{n:"Veterinarian",c:"B",v:[68,40,65,75,35,62,30,50,45,80],b:"Treats animals — from pets to livestock and wildlife.",sk:"Biology, handling",tr:"Patient, brave",dg:"B.V.Sc & AH",ex:"NEET-UG",co:"IVRI, govt vet colleges",sal:"3 → 12 LPA",dem:"Rising",gr:"Moderate-high",dm:["healthcare","socialimpact"]},
+
+/* C — Biotech & Life Sciences */
+{n:"Biotechnologist",c:"C",v:[80,45,35,55,35,68,35,50,35,65],b:"Engineers biological systems into products for health and industry.",sk:"Lab skills, biology",tr:"Curious, careful",dg:"B.Tech / B.Sc Biotech",ex:"JEE / CUET / state",co:"IITs, DBT institutes, VIT",sal:"3.5 → 12 LPA",dem:"Rising",gr:"High",dm:["research","healthcare"]},
+{n:"Bioinformatics / Genomics",c:"C",v:[88,45,30,40,35,60,40,55,35,60],b:"Combines biology with computing to decode genes.",sk:"Biology + coding",tr:"Analytical",dg:"B.Sc / B.Tech Bioinformatics",ex:"JEE / CUET",co:"IISc, IITs, IBAB",sal:"5 → 18 LPA",dem:"Rising fast",gr:"Steep",dm:["research","technology"]},
+{n:"Microbiologist",c:"C",v:[82,40,35,55,30,70,30,50,30,60],b:"Studies microbes for medicine, food, agriculture and the environment.",sk:"Lab technique, observation",tr:"Meticulous",dg:"B.Sc → M.Sc Micro",ex:"CUET / univ",co:"DU, JNU, central univs",sal:"3 → 10 LPA",dem:"Stable-rising",gr:"Moderate-high",dm:["research","healthcare"]},
+{n:"Agricultural Scientist",c:"C",v:[68,40,50,70,40,60,35,50,45,80],b:"Drives crop, food and agri-tech innovation.",sk:"Biology, fieldwork",tr:"Grounded",dg:"B.Sc Agriculture",ex:"ICAR AIEEA / CUET",co:"IARI, PAU, GBPUAT",sal:"3 → 10 LPA",dem:"Rising (agritech)",gr:"Moderate-high",dm:["research","socialimpact"]},
+{n:"Food Technologist",c:"C",v:[70,50,40,65,45,62,35,50,40,55],b:"Designs safe, nutritious, scalable food products and processes.",sk:"Chemistry, process",tr:"Practical-creative",dg:"B.Tech Food Tech",ex:"JEE / CUET / state",co:"CFTRI, NIFTEM, ICT",sal:"3.5 → 12 LPA",dem:"Rising",gr:"Moderate-high",dm:["research","business"]},
+
+/* D — AI & Data Science */
+{n:"Machine Learning Engineer",c:"D",v:[95,55,28,40,45,55,50,55,40,45],b:"Builds the AI models reshaping every industry.",sk:"Math, coding, stats",tr:"Rigorous, creative",dg:"B.Tech CSE/AI, B.Sc DS",ex:"JEE / CUET",co:"IITs, IIITs, IISc",sal:"8 → 35+ LPA",dem:"Very high",gr:"Very steep",dm:["technology","research"]},
+{n:"Data Scientist",c:"D",v:[90,55,45,35,45,55,45,50,45,50],b:"Turns data into decisions and stories.",sk:"Stats, ML, storytelling",tr:"Analytical, communicative",dg:"B.Tech / B.Sc DS / Stats",ex:"JEE / CUET / ISI",co:"ISI, IITs, CMI",sal:"7 → 30 LPA",dem:"Very high",gr:"Steep",dm:["technology","communication"]},
+{n:"AI Research Scientist",c:"D",v:[96,60,30,35,40,55,50,60,40,50],b:"Pushes the frontier of what AI systems can do.",sk:"Deep math, research",tr:"Curious, rigorous",dg:"B.Tech → MS/PhD",ex:"JEE → grad / GRE",co:"IISc, IITs, IIITs",sal:"12 → 60+ LPA",dem:"Very high",gr:"Very steep",dm:["research","technology"]},
+{n:"Business / Data Analyst",c:"D",v:[80,45,55,30,55,60,40,45,50,45],b:"Bridges data and business strategy.",sk:"SQL, viz, business sense",tr:"Pragmatic",dg:"BBA-Analytics / B.Sc",ex:"CUET / IPMAT",co:"ISI, IIMs (IPM), DU",sal:"5 → 18 LPA",dem:"High",gr:"High",dm:["business","technology"]},
+{n:"MLOps / Data Engineer",c:"D",v:[85,45,30,50,40,68,40,50,38,40],b:"Builds the data pipelines and infrastructure AI runs on.",sk:"Systems, pipelines, cloud",tr:"Reliable, systematic",dg:"B.Tech CSE",ex:"JEE / CUET",co:"IITs, IIITs, NITs",sal:"8 → 28 LPA",dem:"Very high",gr:"Steep",dm:["technology","research"]},
+
+/* E — Computer Science & Software */
+{n:"Software Developer",c:"E",v:[85,55,35,45,45,55,45,55,40,40],b:"Designs and builds the applications people use daily.",sk:"Coding, design",tr:"Logical",dg:"B.Tech / BCA",ex:"JEE / CUET / univ",co:"IITs, IIITs, NITs, BITS",sal:"5 → 25 LPA",dem:"Very high",gr:"Steep",dm:["technology","creativity"]},
+{n:"Cybersecurity Specialist",c:"E",v:[88,50,35,50,40,60,55,55,40,60],b:"Defends systems against rising digital threats.",sk:"Networking, security",tr:"Vigilant",dg:"B.Tech + certs",ex:"JEE / CUET",co:"IITs, Amrita, SRM",sal:"6 → 25 LPA",dem:"Very high",gr:"Very steep",dm:["technology","publicservice"]},
+{n:"Cloud / DevOps Engineer",c:"E",v:[82,45,35,55,45,65,45,50,42,40],b:"Runs the cloud systems modern software depends on.",sk:"Cloud, automation",tr:"Systematic",dg:"B.Tech / BCA + certs",ex:"JEE / CUET",co:"IITs, NITs, IIITs",sal:"6 → 26 LPA",dem:"Very high",gr:"Steep",dm:["technology","research"]},
+{n:"Game Developer",c:"E",v:[78,80,40,50,45,45,50,60,40,40],b:"Builds interactive worlds where code meets art.",sk:"Coding, design, physics",tr:"Imaginative, logical",dg:"B.Tech / B.Des",ex:"JEE / UCEED / univ",co:"IITs, DSK, private",sal:"4 → 20 LPA",dem:"Rising",gr:"High",dm:["creativity","technology"]},
+{n:"UX / Product Engineer",c:"E",v:[78,70,55,45,50,50,45,55,50,50],b:"Builds user-centred software where design meets code.",sk:"Design + code, research",tr:"Empathetic, logical",dg:"B.Tech / Design",ex:"JEE / UCEED",co:"IITs, IIT-IDC",sal:"6 → 22 LPA",dem:"High",gr:"High",dm:["design","technology"]},
+
+/* F — Space, Aviation & Aerospace */
+{n:"Space Scientist (ISRO)",c:"F",v:[90,50,30,55,30,68,40,45,40,70],b:"Works on satellites, launch vehicles and missions.",sk:"Physics, math",tr:"Precise, dedicated",dg:"B.Tech / M.Sc / PhD",ex:"JEE → IIST; GATE",co:"IIST, IISc, IITs",sal:"6 → 20 LPA",dem:"Rising (private space)",gr:"Moderate-high",dm:["research","technology"]},
+{n:"Aerospace R&D Engineer",c:"F",v:[88,55,30,60,40,62,45,50,40,45],b:"Designs propulsion and aircraft/spacecraft systems.",sk:"Simulation, physics",tr:"Analytical",dg:"B.Tech Aero → MS",ex:"JEE / GATE / GRE",co:"IISc, IITs, IIST",sal:"6 → 20 LPA",dem:"Rising",gr:"High",dm:["research","technology"]},
+{n:"Commercial Pilot",c:"F",v:[60,35,45,80,45,70,55,50,55,40],b:"Flies aircraft for airlines worldwide.",sk:"Reflexes, calm",tr:"Disciplined",dg:"CPL training",ex:"DGCA medical + flight",co:"IGRUA, flight schools",sal:"8 → 50+ LPA",dem:"Cyclical, rising",gr:"High",dm:["technology","leadership"]},
+{n:"Aircraft Maintenance Engineer",c:"F",v:[65,35,35,90,35,75,30,45,40,45],b:"Keeps aircraft airworthy — safety-critical, hands-on engineering.",sk:"Diagnostics, precision",tr:"Disciplined, careful",dg:"AME licence",ex:"DGCA AME entrance",co:"Approved AME institutes",sal:"4 → 18 LPA",dem:"Rising",gr:"High",dm:["technology","publicservice"]},
+
+/* G — Research & Academia */
+{n:"Research Scientist (Physics/Chem)",c:"G",v:[92,50,35,45,30,62,40,60,35,60],b:"Pursues pure and applied research across the sciences.",sk:"Deep domain, rigour",tr:"Curious, patient",dg:"B.Sc → M.Sc / PhD",ex:"IISER/IAT, NEST, CUET",co:"IISc, IISERs, TIFR, NISER",sal:"5 → 18 LPA",dem:"Stable",gr:"Long, prestige-led",dm:["research","education"]},
+{n:"Mathematician / Statistician",c:"G",v:[95,50,30,30,35,60,40,60,35,45],b:"Works on abstract and applied math — increasingly with data.",sk:"Proof, modelling",tr:"Abstract thinker",dg:"B.Stat / B.Math / B.Sc",ex:"ISI, CMI, IIT-JAM",co:"ISI, CMI, IISc",sal:"6 → 25 LPA",dem:"Rising (with DS)",gr:"High",dm:["research","technology"]},
+{n:"University Professor",c:"G",v:[82,55,70,30,35,55,35,55,55,70],b:"Teaches and researches at the frontier of a discipline.",sk:"Depth, teaching, writing",tr:"Generous, rigorous",dg:"PhD route",ex:"NET/JRF after PG",co:"Central univs, IITs, IISc",sal:"6 → 20 LPA",dem:"Stable",gr:"Prestige-led",dm:["education","research"]},
+{n:"Policy Researcher",c:"G",v:[80,50,60,25,45,55,40,50,55,85],b:"Builds the evidence behind public policy.",sk:"Analysis, writing",tr:"Civic-minded",dg:"Interdisciplinary",ex:"CUET / univ",co:"Ashoka, TISS, JNU",sal:"5 → 18 LPA",dem:"Rising",gr:"Moderate-high",dm:["research","socialimpact"]},
+
+/* H — Commerce & Management */
+{n:"Chartered Accountant (CA)",c:"H",v:[80,30,45,30,55,85,35,55,50,45],b:"Audit, tax and finance — a rigorous professional route.",sk:"Numeracy, ethics",tr:"Disciplined",dg:"B.Com + CA",ex:"CA Foundation (ICAI)",co:"ICAI + articleship",sal:"7 → 25+ LPA",dem:"High",gr:"High",dm:["business","education"]},
+{n:"Company Secretary (CS)",c:"H",v:[70,30,50,25,50,85,30,50,50,50],b:"Governs corporate compliance, law and the boardroom.",sk:"Law, governance",tr:"Meticulous",dg:"B.Com + CS",ex:"CSEET (ICSI)",co:"ICSI + practice",sal:"5 → 18 LPA",dem:"Stable-high",gr:"High",dm:["business","publicservice"]},
+{n:"Management (BBA → MBA)",c:"H",v:[65,50,70,30,75,55,50,50,80,50],b:"Leads teams, products and businesses.",sk:"People + analysis",tr:"Versatile",dg:"BBA → MBA",ex:"CUET / IPMAT → CAT",co:"IIMs (IPM), DU, NMIMS",sal:"6 → 30+ LPA",dem:"High",gr:"Steep post-MBA",dm:["leadership","business"]},
+{n:"Economist",c:"H",v:[88,45,45,25,50,58,40,55,45,60],b:"Studies markets, incentives and policy.",sk:"Math, reasoning",tr:"Analytical",dg:"BA / B.Sc Economics",ex:"CUET / IPMAT",co:"DSE, ISI, Ashoka, SRCC",sal:"6 → 25 LPA",dem:"High",gr:"High",dm:["business","research"]},
+{n:"Marketing & Brand Manager",c:"H",v:[55,70,70,30,70,45,50,50,65,45],b:"Builds demand, brand and growth for products.",sk:"Insight, story, data",tr:"Creative-strategic",dg:"BBA / BMS → MBA",ex:"CUET / IPMAT",co:"NMIMS, Symbiosis, IIMs",sal:"5 → 25 LPA",dem:"High",gr:"High",dm:["business","communication"]},
+{n:"Supply Chain & Operations",c:"H",v:[75,35,50,45,55,75,40,45,55,45],b:"Runs the logistics and operations that move the economy.",sk:"Systems, optimisation",tr:"Organised",dg:"BBA / B.Tech → MBA",ex:"CUET / CAT",co:"IIMs, NITIE, SPJIMR",sal:"6 → 24 LPA",dem:"Rising",gr:"High",dm:["business","leadership"]},
+
+/* I — Design & Creative */
+{n:"Product / Industrial Designer",c:"I",v:[60,88,50,55,45,40,50,60,45,55],b:"Designs objects and systems people love to use.",sk:"Sketching, empathy, CAD",tr:"Creative-analytical",dg:"B.Des",ex:"UCEED / CEED, NID DAT",co:"IIT-IDC, NID, MIT-ID",sal:"5 → 20 LPA",dem:"Rising",gr:"High",dm:["design","creativity"]},
+{n:"UX / UI Designer",c:"I",v:[65,82,60,35,45,45,45,55,45,50],b:"Shapes digital experiences from research to pixels.",sk:"Research, visual, logic",tr:"Empathetic",dg:"B.Des / HCI",ex:"UCEED, NID",co:"IITs, NID, IIIT-D",sal:"5 → 22 LPA",dem:"Very high",gr:"Steep",dm:["design","technology"]},
+{n:"Graphic / Communication Designer",c:"I",v:[40,90,50,45,45,40,45,65,40,45],b:"Designs identity, type and visual communication.",sk:"Visual craft, software",tr:"Aesthetic, sharp",dg:"B.Des / BFA",ex:"NID DAT, UCEED",co:"NID, MIT-ID, Srishti",sal:"3.5 → 15 LPA",dem:"High",gr:"Moderate-high",dm:["design","creativity"]},
+{n:"Animation / VFX Artist",c:"I",v:[45,90,40,55,40,40,45,60,35,40],b:"Tells visual stories for film, games and media.",sk:"Art + software",tr:"Imaginative",dg:"B.Des / B.Sc",ex:"NID / private",co:"NID, MAAC, DSK",sal:"3 → 15 LPA",dem:"Rising",gr:"Moderate-high",dm:["creativity","design"]},
+{n:"Fashion Designer",c:"I",v:[35,88,55,60,60,40,55,65,45,40],b:"Designs apparel and accessories from concept to runway.",sk:"Craft, trend, business",tr:"Bold, expressive",dg:"B.Des Fashion",ex:"NIFT, NID",co:"NIFT, Pearl, Symbiosis",sal:"3 → 18 LPA",dem:"Stable-rising",gr:"Moderate-high",dm:["creativity","entrepreneurship"]},
+
+/* J — Architecture & Planning */
+{n:"Architect",c:"J",v:[65,82,50,60,45,55,45,55,50,55],b:"Designs the buildings and spaces we live in.",sk:"Spatial, drawing, math",tr:"Creative-structured",dg:"B.Arch (5 yr)",ex:"NATA, JEE Paper 2",co:"SPA Delhi, IITs, CEPT",sal:"4 → 15 LPA",dem:"Stable",gr:"Moderate",dm:["design","creativity"]},
+{n:"Urban & Regional Planner",c:"J",v:[72,60,55,40,45,60,40,45,55,80],b:"Plans sustainable, liveable cities.",sk:"Systems, GIS, policy",tr:"Big-picture",dg:"B.Plan → M.Plan",ex:"NATA / JEE, CUET",co:"SPA, CEPT",sal:"4 → 14 LPA",dem:"Rising",gr:"High",dm:["design","socialimpact"]},
+{n:"Interior Designer",c:"J",v:[45,82,55,60,55,45,45,65,45,45],b:"Shapes the interior spaces people live and work in.",sk:"Space, materials, taste",tr:"Aesthetic, practical",dg:"B.Des Interior",ex:"NID / NIFT / univ",co:"NID, CEPT, Pearl",sal:"3 → 16 LPA",dem:"Rising",gr:"Moderate-high",dm:["design","entrepreneurship"]},
+
+/* K — Defence & Government */
+{n:"Armed Forces Officer (NDA)",c:"K",v:[60,35,60,75,50,75,60,40,85,85],b:"Leads and serves in the military.",sk:"Fitness, leadership",tr:"Disciplined, brave",dg:"NDA → training",ex:"NDA (UPSC) + SSB",co:"NDA, IMA, OTA",sal:"Pay-scale + perks",dem:"Stable",gr:"Honour-led",dm:["publicservice","leadership"]},
+{n:"Civil Services (IAS/IPS)",c:"K",v:[78,45,65,30,55,65,45,45,85,90],b:"Public administration at the heart of governance.",sk:"Breadth, leadership",tr:"Resilient, civic",dg:"Any degree",ex:"UPSC CSE",co:"Any college → prep",sal:"Pay-scale + impact",dem:"Very competitive",gr:"Prestige-led",dm:["publicservice","leadership"]},
+{n:"Merchant Navy Officer",c:"K",v:[68,35,40,85,45,70,55,45,55,40],b:"Runs global marine transport as a deck/engine officer.",sk:"Technical, stamina",tr:"Adventurous",dg:"B.Sc Nautical / Marine Eng",ex:"IMU-CET",co:"IMU, T.S. Chanakya",sal:"6 → 40+ LPA",dem:"Cyclical",gr:"High",dm:["technology","publicservice"]},
+{n:"Police / Para-military Officer",c:"K",v:[55,30,60,65,45,70,55,40,80,85],b:"Upholds law, order and public safety.",sk:"Fitness, judgment",tr:"Courageous, fair",dg:"Any degree",ex:"UPSC / SSC / state PSC",co:"Any college → prep",sal:"Pay-scale + perks",dem:"Stable",gr:"Service-led",dm:["publicservice","leadership"]},
+
+/* L — Entrepreneurship & Startups */
+{n:"Tech Founder",c:"L",v:[80,75,55,45,95,35,90,80,80,55],b:"Builds a company from an idea — high risk, uncapped upside.",sk:"Vision, build, sell",tr:"Risk-taking, resilient",dg:"B.Tech + practice",ex:"No exam required",co:"IIT/BITS networks help",sal:"Variable (0 → ∞)",dem:"Self-determined",gr:"Uncapped",dm:["entrepreneurship","leadership"]},
+{n:"Social Entrepreneur",c:"L",v:[60,65,75,40,80,40,75,70,75,95],b:"Builds impact-first ventures that solve real problems.",sk:"Empathy + execution",tr:"Mission-driven",dg:"Any",ex:"No exam required",co:"Ashoka, incubators",sal:"Variable",dem:"Rising",gr:"Impact-led",dm:["entrepreneurship","socialimpact"]},
+{n:"D2C / Small Business Owner",c:"L",v:[55,65,60,55,90,45,75,80,70,45],b:"Builds and runs a product or retail brand of your own.",sk:"Product, ops, sales",tr:"Hustler, practical",dg:"Any + practice",ex:"No exam required",co:"Self-built + incubators",sal:"Variable",dem:"Rising fast",gr:"Uncapped",dm:["entrepreneurship","business"]},
+
+/* M — Finance & Quant */
+{n:"Quant Analyst / Trader",c:"M",v:[96,45,30,30,60,55,65,55,45,40],b:"Uses heavy math and code to trade markets.",sk:"Math, coding",tr:"Rigorous, calm",dg:"B.Tech / B.Stat → MS",ex:"JEE / ISI → placements",co:"IITs, ISI, CMI",sal:"12 → 60+ LPA",dem:"High",gr:"Very steep",dm:["business","research"]},
+{n:"Investment Banking",c:"M",v:[75,40,55,25,80,60,55,40,70,40],b:"Works on capital, deals and high-stakes finance.",sk:"Finance, stamina",tr:"Driven",dg:"B.Com/Econ → MBA",ex:"CUET / IPMAT → CAT",co:"SRCC, IIMs, ISB",sal:"12 → 50+ LPA",dem:"High",gr:"Steep",dm:["business","leadership"]},
+{n:"Actuarial Science",c:"M",v:[92,35,35,25,50,80,40,55,40,50],b:"Quantifies risk for insurance and pensions.",sk:"Heavy math, stats",tr:"Rigorous, patient",dg:"B.Sc + IAI exams",ex:"IAI ACET",co:"IAI + stats degree",sal:"7 → 30+ LPA",dem:"Rising",gr:"Steep",dm:["business","research"]},
+{n:"Financial Planner / Wealth Advisor",c:"M",v:[68,40,80,25,70,60,40,55,55,65],b:"Guides people and families through money decisions.",sk:"Finance, empathy, trust",tr:"Steady, clear",dg:"B.Com + CFP",ex:"CFP (FPSB) / NISM",co:"Any + certification",sal:"5 → 30+ LPA",dem:"Rising fast",gr:"High",dm:["business","communication"]},
+
+/* N — Environment & Sustainability */
+{n:"Environmental Engineer",c:"N",v:[78,45,40,65,40,65,40,45,45,85],b:"Solves pollution, water and waste challenges.",sk:"Engineering, chemistry",tr:"Responsible",dg:"B.Tech Environmental",ex:"JEE / state",co:"IITs, NITs, TERI (PG)",sal:"4 → 14 LPA",dem:"Rising fast",gr:"High",dm:["socialimpact","technology"]},
+{n:"Renewable Energy Specialist",c:"N",v:[80,50,40,60,45,60,45,50,45,85],b:"Designs the clean-energy systems of the transition.",sk:"Physics, systems",tr:"Mission-driven",dg:"B.Tech / M.Sc",ex:"JEE / CUET",co:"IITs, TERI SAS, IISc",sal:"5 → 18 LPA",dem:"Rising fast",gr:"Steep",dm:["socialimpact","research"]},
+{n:"Sustainability (ESG) Analyst",c:"N",v:[78,45,55,25,55,60,40,45,50,85],b:"Drives corporate sustainability and ESG strategy.",sk:"Data, policy, comms",tr:"Analytical-civic",dg:"B.Sc / BBA + cert",ex:"CUET",co:"TERI, TISS, Ashoka",sal:"5 → 16 LPA",dem:"Rising fast",gr:"High",dm:["socialimpact","business"]},
+{n:"Wildlife / Conservation Biologist",c:"N",v:[72,45,45,70,35,55,45,55,45,90],b:"Protects species and ecosystems through field science.",sk:"Field research, biology",tr:"Patient, hardy",dg:"B.Sc → M.Sc Wildlife",ex:"CUET / WII",co:"WII, NCBS, central univs",sal:"3 → 12 LPA",dem:"Rising",gr:"Moderate-high",dm:["research","socialimpact"]},
+
+/* O — Psychology & Behavioural */
+{n:"Clinical Psychologist",c:"O",v:[70,50,88,35,35,55,35,55,45,85],b:"Assesses and treats mental-health conditions.",sk:"Empathy, assessment",tr:"Patient, ethical",dg:"BA/B.Sc Psych → M.Phil",ex:"CUET → RCI / univ",co:"DU, TISS, NIMHANS",sal:"4 → 15 LPA",dem:"Rising fast",gr:"High",dm:["healthcare","socialimpact"]},
+{n:"Cognitive Neuroscientist",c:"O",v:[90,50,40,40,35,60,40,55,35,60],b:"Researches how the brain produces behaviour.",sk:"Stats, experiments",tr:"Curious",dg:"B.Sc → M.Sc / PhD",ex:"CUET / IISER / univ",co:"NBRC, IISc, IITs",sal:"5 → 18 LPA",dem:"Rising",gr:"High",dm:["research","healthcare"]},
+{n:"Behavioural / UX Researcher",c:"O",v:[78,60,65,30,45,55,40,55,45,55],b:"Studies human behaviour to shape products.",sk:"Research methods",tr:"Empathetic-analytical",dg:"Psych + HCI",ex:"CUET / UCEED",co:"IITs, IIIT-D, TISS",sal:"5 → 18 LPA",dem:"Rising fast",gr:"Steep",dm:["research","design"]},
+{n:"Counsellor / Therapist",c:"O",v:[45,45,92,30,35,50,30,55,40,90],b:"Supports people through challenges and growth.",sk:"Listening, empathy",tr:"Warm, grounded",dg:"BA Psych → M.Sc Counselling",ex:"CUET / univ",co:"TISS, Christ, DU",sal:"3 → 12 LPA",dem:"Rising fast",gr:"High",dm:["healthcare","socialimpact"]},
+
+/* P — Law & Public Policy */
+{n:"Corporate Lawyer",c:"P",v:[75,50,65,25,65,65,45,50,65,45],b:"Advises on deals, contracts and corporate law.",sk:"Reasoning, drafting",tr:"Sharp, articulate",dg:"BA LLB (5 yr)",ex:"CLAT",co:"NLUs, NLSIU, Jindal",sal:"8 → 30+ LPA",dem:"High",gr:"Steep",dm:["business","communication"]},
+{n:"Litigation / Trial Lawyer",c:"P",v:[70,55,75,30,60,55,55,65,70,70],b:"Argues cases and represents clients in court.",sk:"Advocacy, research",tr:"Persuasive, bold",dg:"BA LLB / LLB",ex:"CLAT / univ",co:"NLUs, Faculty of Law DU",sal:"4 → 30+ LPA",dem:"Stable-high",gr:"Reputation-led",dm:["communication","publicservice"]},
+{n:"Public Policy Professional",c:"P",v:[78,55,65,25,55,55,45,50,60,88],b:"Designs and evaluates policy in government and think-tanks.",sk:"Analysis, writing, comms",tr:"Civic, rigorous",dg:"BA → MPP",ex:"CUET → grad",co:"Ashoka, NLS, TISS",sal:"6 → 22 LPA",dem:"Rising",gr:"High",dm:["publicservice","research"]},
+
+/* Q — Media, Comms & Content */
+{n:"Journalist / Editor",c:"Q",v:[55,70,70,30,45,50,45,60,50,75],b:"Reports, investigates and tells the stories that matter.",sk:"Writing, curiosity",tr:"Sharp, fearless",dg:"BA Journalism / Mass Comm",ex:"CUET / univ",co:"IIMC, Symbiosis, ACJ",sal:"3 → 15 LPA",dem:"Shifting (digital)",gr:"Reputation-led",dm:["communication","socialimpact"]},
+{n:"Filmmaker / Director",c:"Q",v:[45,92,60,55,55,40,60,70,65,55],b:"Crafts films and visual stories from script to screen.",sk:"Story, visual, leadership",tr:"Visionary, driven",dg:"Film school / practice",ex:"FTII / SRFTI / portfolio",co:"FTII, SRFTI, Whistling Woods",sal:"Variable",dem:"Rising (OTT)",gr:"Reputation-led",dm:["creativity","communication"]},
+{n:"Public Relations & Comms",c:"Q",v:[45,65,80,25,65,50,45,50,60,45],b:"Shapes how organisations communicate and are seen.",sk:"Writing, relationships",tr:"Personable, quick",dg:"BA Mass Comm / PR",ex:"CUET / univ",co:"Symbiosis, Xavier's, IIMC",sal:"4 → 16 LPA",dem:"Stable-rising",gr:"High",dm:["communication","business"]},
+{n:"Advertising Creative / Copywriter",c:"Q",v:[40,90,60,30,60,40,50,55,50,40],b:"Invents the ideas and words behind campaigns.",sk:"Ideas, writing, wit",tr:"Inventive, bold",dg:"BA / B.Des / Mass Comm",ex:"CUET / portfolio",co:"MICA, Symbiosis, NID",sal:"4 → 20 LPA",dem:"Rising",gr:"High",dm:["creativity","communication"]},
+
+/* R — Skilled Trades & Crafts */
+{n:"CAD / Design Technician",c:"R",v:[60,55,30,80,35,70,30,45,30,40],b:"Turns designs into precise technical drawings and models.",sk:"CAD, precision",tr:"Exacting",dg:"Diploma / ITI + CAD",ex:"Polytechnic / ITI",co:"Polytechnics, NTTF",sal:"2.5 → 9 LPA",dem:"Stable",gr:"Moderate",dm:["technology","design"]},
+{n:"Electrician / Electrical Technician",c:"R",v:[50,35,35,92,45,68,35,60,35,45],b:"Installs and maintains the electrical systems we rely on.",sk:"Wiring, safety, diagnosis",tr:"Careful, practical",dg:"ITI / Diploma",ex:"ITI admission",co:"ITIs, polytechnics",sal:"2.5 → 10 LPA",dem:"Stable-high",gr:"Steady; self-employable",dm:["technology","entrepreneurship"]},
+{n:"Chef / Culinary Professional",c:"R",v:[40,75,60,85,55,55,45,55,55,45],b:"Creates food and runs kitchens — craft, speed and taste.",sk:"Technique, palate, pace",tr:"Energetic, exacting",dg:"BHM / culinary diploma",ex:"NCHMCT JEE",co:"IHMs, Welcomgroup",sal:"3 → 18 LPA",dem:"Rising",gr:"High; can own",dm:["creativity","entrepreneurship"]},
+{n:"Automotive / EV Technician",c:"R",v:[55,40,30,92,40,65,35,55,35,40],b:"Diagnoses and repairs vehicles — increasingly electric.",sk:"Mechanical, diagnostics",tr:"Hands-on, logical",dg:"ITI / Diploma Auto",ex:"ITI / polytechnic",co:"ITIs, ASDC partners",sal:"2.5 → 10 LPA",dem:"Rising (EV)",gr:"Steady; self-employable",dm:["technology","entrepreneurship"]},
+
+/* S — Creator Economy */
+{n:"Content Creator / YouTuber",c:"S",v:[45,85,70,40,80,30,75,85,55,45],b:"Builds an audience and a business around content.",sk:"Story, video, consistency",tr:"Self-driven, bold",dg:"Any + portfolio",ex:"No exam required",co:"Self-built",sal:"Variable (0 → ∞)",dem:"Rising fast",gr:"Uncapped",dm:["creativity","entrepreneurship"]},
+{n:"Podcaster / Audio Creator",c:"S",v:[45,75,80,35,70,35,65,80,50,55],b:"Builds shows and community through conversation and audio.",sk:"Voice, curiosity, edit",tr:"Curious, consistent",dg:"Any + practice",ex:"No exam required",co:"Self-built",sal:"Variable",dem:"Rising",gr:"Uncapped",dm:["communication","creativity"]},
+{n:"Social Media Strategist",c:"S",v:[60,70,70,30,70,50,50,55,55,40],b:"Grows brands and audiences across platforms with data and craft.",sk:"Content, analytics, trends",tr:"Plugged-in, sharp",dg:"Any / Mass Comm",ex:"CUET / portfolio",co:"MICA, Symbiosis, self-taught",sal:"3.5 → 16 LPA",dem:"Rising fast",gr:"High",dm:["communication","business"]},
+
+/* T — Freelance & Independent */
+{n:"Freelance Developer",c:"T",v:[85,55,35,45,70,45,65,90,40,40],b:"Builds software for clients worldwide, on your own terms.",sk:"Coding, client work",tr:"Self-directed",dg:"Any + skills",ex:"No exam required",co:"Self-taught / any",sal:"Variable (4 → 40+ LPA)",dem:"High",gr:"Self-determined",dm:["technology","entrepreneurship"]},
+{n:"Freelance Designer / Illustrator",c:"T",v:[40,90,45,50,65,40,60,90,40,40],b:"Sells design and illustration to clients independently.",sk:"Craft, client, portfolio",tr:"Creative, disciplined",dg:"Any + portfolio",ex:"No exam required",co:"Self-built",sal:"Variable",dem:"Rising",gr:"Self-determined",dm:["creativity","design"]},
+{n:"Freelance Writer / Translator",c:"T",v:[50,75,45,30,60,45,55,90,35,45],b:"Writes, edits or translates across clients and languages.",sk:"Language, research",tr:"Independent, precise",dg:"Any + skill",ex:"No exam required",co:"Self-built",sal:"Variable",dem:"Stable-rising",gr:"Self-determined",dm:["communication","creativity"]},
+
+/* U — Hospitality, Travel & Sport */
+{n:"Hotel & Hospitality Manager",c:"U",v:[50,50,80,45,65,60,40,45,70,50],b:"Runs hotels, resorts and guest experiences.",sk:"Service, ops, people",tr:"Warm, organised",dg:"BHM / hospitality",ex:"NCHMCT JEE",co:"IHMs, WGSHA, IHM-A",sal:"3 → 18 LPA",dem:"Rising",gr:"High",dm:["business","communication"]},
+{n:"Travel & Tourism Professional",c:"U",v:[45,55,75,40,65,50,50,55,55,50],b:"Designs and runs travel experiences and operations.",sk:"Planning, service, geography",tr:"Personable, worldly",dg:"BA Tourism / BHM",ex:"CUET / IITTM",co:"IITTM, IHMs",sal:"3 → 14 LPA",dem:"Rising (post-COVID rebound)",gr:"Moderate-high",dm:["business","communication"]},
+{n:"Sports & Exercise Scientist",c:"U",v:[68,45,60,75,40,55,40,50,50,65],b:"Applies science to athletic performance and rehabilitation.",sk:"Physiology, data",tr:"Energetic, rigorous",dg:"B.Sc Sports Science",ex:"CUET / univ",co:"LNIPE, IISM, central univs",sal:"3 → 14 LPA",dem:"Rising fast",gr:"High",dm:["healthcare","education"]},
+{n:"Professional Athlete / Coach",c:"U",v:[40,45,65,90,50,55,60,55,70,60],b:"Competes at the highest level — or trains those who do.",sk:"Skill, discipline, drive",tr:"Resilient, focused",dg:"Talent + B.P.Ed (coach)",ex:"Trials / NIS (coaching)",co:"SAI, NIS Patiala, LNIPE",sal:"Variable",dem:"Niche-rising",gr:"Talent-led",dm:["leadership","education"]},
+
+/* V — Emerging & Hybrid */
+{n:"Quantum Computing Researcher",c:"V",v:[96,55,30,40,40,58,55,60,40,50],b:"Builds post-classical computation — an early, high-ceiling field.",sk:"Physics + CS + math",tr:"Abstract, bold",dg:"B.Tech/B.Sc → PhD",ex:"JEE / IISER / NEST",co:"IISc, IITs, TIFR",sal:"8 → 30+ LPA",dem:"Rising",gr:"Very steep",dm:["research","technology"]},
+{n:"Digital Health / HealthTech",c:"V",v:[75,60,55,40,65,50,55,55,55,80],b:"Reinvents care with tech and products.",sk:"Health + product",tr:"Mission-driven",dg:"Bio / CS hybrid",ex:"NEET / JEE / CUET",co:"IITs, AIIMS, startups",sal:"6 → 20 LPA",dem:"Rising fast",gr:"Steep",dm:["healthcare","technology"]},
+{n:"Climate Tech Engineer",c:"V",v:[80,60,40,60,55,55,55,55,50,90],b:"Engineers solutions for a warming planet.",sk:"Engineering + systems",tr:"Bold, responsible",dg:"B.Tech + M.Sc",ex:"JEE / CUET",co:"IITs, IISc, TERI",sal:"6 → 22 LPA",dem:"Rising fast",gr:"Steep",dm:["socialimpact","technology"]},
+{n:"AI Product Manager",c:"V",v:[78,65,65,30,75,55,55,55,70,55],b:"Steers AI products from idea to launch across teams.",sk:"Product, AI literacy, comms",tr:"Decisive, curious",dg:"B.Tech / any → MBA",ex:"JEE / CAT / practice",co:"IITs, IIMs, ISB",sal:"12 → 45+ LPA",dem:"Rising fast",gr:"Very steep",dm:["technology","leadership"]},
+{n:"Drone / Geospatial Specialist",c:"V",v:[78,50,35,70,50,60,45,55,45,60],b:"Uses drones and mapping for agriculture, infra and defence.",sk:"Sensors, GIS, flight",tr:"Practical, precise",dg:"B.Tech / B.Sc Geoinformatics",ex:"JEE / CUET",co:"IIRS, IITs, survey institutes",sal:"4 → 16 LPA",dem:"Rising fast",gr:"Steep",dm:["technology","socialimpact"]},
+
+/* supplementary */
+{n:"Optometrist",c:"B",v:[60,40,75,60,40,65,30,55,40,75],b:"Assesses vision and eye health; strong private-practice route.",sk:"Diagnostics, care",tr:"Precise, patient",dg:"B.Optom",ex:"NEET / CUET / state",co:"AIIMS, Elite, LVPEI",sal:"3 → 12 LPA",dem:"Rising",gr:"High",dm:["healthcare","entrepreneurship"]},
+{n:"Radiology / Imaging Technologist",c:"B",v:[68,30,55,70,30,72,30,40,35,70],b:"Runs diagnostic imaging — a fast-growing allied-health field.",sk:"Imaging tech, care",tr:"Careful, calm",dg:"B.Sc Radiology",ex:"NEET / CUET / state",co:"AIIMS, CMC, MAHE",sal:"3 → 10 LPA",dem:"Rising fast",gr:"High",dm:["healthcare","technology"]},
+{n:"Statistician (Govt / ISS)",c:"M",v:[90,35,45,25,45,80,35,45,55,70],b:"Builds the official data that runs the country.",sk:"Statistics, rigour",tr:"Methodical, civic",dg:"B.Sc Stats → ISS",ex:"UPSC ISS",co:"ISI, DU, central univs",sal:"Pay-scale + perks",dem:"Stable",gr:"Service-led",dm:["research","publicservice"]},
+{n:"Mechatronics / Automation Technician",c:"R",v:[62,45,30,88,40,68,35,55,35,40],b:"Keeps factory automation and robotics running on the floor.",sk:"PLCs, electromech",tr:"Hands-on, logical",dg:"Diploma / ITI Mechatronics",ex:"Polytechnic / ITI",co:"Polytechnics, NTTF",sal:"3 → 11 LPA",dem:"Rising (Industry 4.0)",gr:"Steady-high",dm:["technology","entrepreneurship"]},
+{n:"Motion / 3D Designer",c:"I",v:[45,90,45,55,45,42,50,65,40,40],b:"Designs motion graphics and 3D for screens and brands.",sk:"Animation, 3D, craft",tr:"Imaginative, exacting",dg:"B.Des / diploma",ex:"UCEED / NID / portfolio",co:"NID, MIT-ID, private",sal:"4 → 18 LPA",dem:"Rising fast",gr:"High",dm:["creativity","design"]},
+{n:"Forensic Scientist",c:"C",v:[82,45,45,60,35,68,35,45,40,70],b:"Applies science to crime, evidence and the justice system.",sk:"Lab science, detail",tr:"Rigorous, ethical",dg:"B.Sc Forensic Science",ex:"CUET / univ",co:"LNJN NICFS, GFSU",sal:"3.5 → 12 LPA",dem:"Rising",gr:"Moderate-high",dm:["research","publicservice"]},
+{n:"Game / Esports Professional",c:"S",v:[55,70,60,55,65,40,70,70,55,40],b:"Competes, casts or builds within the booming games industry.",sk:"Skill, content, community",tr:"Driven, plugged-in",dg:"Any + practice",ex:"No exam required",co:"Self-built / academies",sal:"Variable",dem:"Rising fast",gr:"Talent-led",dm:["creativity","entrepreneurship"]},
+{n:"Hardware / VLSI Engineer",c:"A",v:[88,50,28,65,35,70,35,45,35,40],b:"Designs the chips powering the semiconductor boom.",sk:"Digital design, physics",tr:"Precise, patient",dg:"B.Tech ECE → MS VLSI",ex:"JEE / GATE",co:"IITs, IIITs, IISc",sal:"7 → 28 LPA",dem:"Rising fast",gr:"Steep",dm:["technology","research"]},
+{n:"Foreign Service / Diplomat (IFS)",c:"K",v:[72,50,75,25,55,60,45,45,75,85],b:"Represents India abroad — diplomacy, trade and statecraft.",sk:"Languages, judgment, comms",tr:"Poised, civic",dg:"Any degree",ex:"UPSC CSE → IFS",co:"Any college → prep",sal:"Pay-scale + posting",dem:"Highly competitive",gr:"Prestige-led",dm:["publicservice","communication"]}
+];
+
+/* ---------------- QUESTION BANK ----------------
+   ty: likert | duo | slider | choice | multi
+   tags feed → ax (10 axes) · dom (interest) · ls (learning) · ap (aptitude) · drv (drivers)
+*/
+const QBANK = [
+/* PHASE 1 — INTERESTS */
+{ph:1,ty:"likert",t:"I enjoy figuring out how software, devices or systems work.",dom:{technology:1},ax:{ana:1}},
+{ph:1,ty:"likert",t:"Helping someone recover their health would feel deeply rewarding.",dom:{healthcare:1},ax:{soc:1}},
+{ph:1,ty:"likert",t:"I love asking \u201Cwhy\u201D and digging until I truly understand.",dom:{research:1},ax:{ana:1}},
+{ph:1,ty:"likert",t:"I enjoy thinking about how companies make money and grow.",dom:{business:1},ax:{ent:1}},
+{ph:1,ty:"likert",t:"I like being the one who organises people toward a goal.",dom:{leadership:1},ax:{led:1}},
+{ph:1,ty:"likert",t:"I notice and care how things look, feel and work for people.",dom:{design:1},ax:{cre:1}},
+{ph:1,ty:"likert",t:"I enjoy explaining ideas so others clearly understand.",dom:{communication:1},ax:{soc:1}},
+{ph:1,ty:"likert",t:"Teaching someone a skill gives me real satisfaction.",dom:{education:1},ax:{soc:1}},
+{ph:1,ty:"likert",t:"Serving my country or community matters more to me than high pay.",dom:{publicservice:1},ax:{imp:1}},
+{ph:1,ty:"likert",t:"I\u2019d rather build my own venture than have a safe salaried job.",dom:{entrepreneurship:1},ax:{ent:1,rsk:1}},
+{ph:1,ty:"likert",t:"I often imagine new ideas, stories or designs.",dom:{creativity:1},ax:{cre:1}},
+{ph:1,ty:"likert",t:"I want my work to reduce suffering or protect the planet.",dom:{socialimpact:1},ax:{imp:1}},
+{ph:1,ty:"duo",t:"Which afternoon sounds better?",a:{k:"Build",t:"Make something physical work with my hands",ax:{han:1}},b:{k:"Solve",t:"Crack a hard problem with ideas on a screen",ax:{ana:1}}},
+{ph:1,ty:"duo",t:"A free weekend project — you pick:",a:{k:"Create",t:"Design or make something beautiful",ax:{cre:1},dom:{creativity:1}},b:{k:"Analyse",t:"Take apart how something works",ax:{ana:1},dom:{research:1}}},
+
+/* PHASE 2 — PERSONALITY */
+{ph:2,ty:"likert",t:"I plan ahead, keep things organised and finish what I start.",ax:{str:1}},
+{ph:2,ty:"slider",t:"How do you prefer to work?",left:"Go with the flow",right:"Clear structure & plans",ax:"str"},
+{ph:2,ty:"duo",t:"After a long week, you recharge by…",a:{k:"With people",t:"Being around friends and energy",ax:{soc:1}},b:{k:"Solo",t:"Quiet time on my own",ax:{ind:1}}},
+{ph:2,ty:"likert",t:"I'm comfortable taking charge and making the final call.",ax:{led:1}},
+{ph:2,ty:"likert",t:"I'm drawn to new ideas, experiences and ways of thinking.",ax:{cre:1}},
+{ph:2,ty:"likert",t:"I stay calm and steady when things get stressful.",drv:{composure:1}},
+{ph:2,ty:"duo",t:"In a team project you naturally become the…",a:{k:"Director",t:"Person who sets direction and rallies people",ax:{led:1}},b:{k:"Craftsperson",t:"Person who perfects the actual work",ax:{ana:1,cre:1}}},
+
+/* PHASE 3 — DRIVERS */
+{ph:3,ty:"slider",t:"Security vs. risk — where do you sit?",left:"Stable & predictable",right:"High-risk, high-reward",ax:"rsk"},
+{ph:3,ty:"slider",t:"How independent do you like to be?",left:"Thrive in a team",right:"Prefer to run my own show",ax:"ind"},
+{ph:3,ty:"likert",t:"Meaningful impact matters more to me than prestige or title.",ax:{imp:1}},
+{ph:3,ty:"likert",t:"A high income is one of my top priorities in choosing a career.",drv:{money:1}},
+{ph:3,ty:"likert",t:"I'd happily move cities or countries for the right opportunity.",drv:{mobility:1},ax:{rsk:1}},
+{ph:3,ty:"duo",t:"Ten years out, success looks more like…",a:{k:"Build",t:"Having built something that's mine",ax:{ent:1,ind:1},dom:{entrepreneurship:1}},b:{k:"Master",t:"Being the best in the world at my craft",ax:{ana:1}}},
+
+/* PHASE 4 — LEARNING STYLE */
+{ph:4,ty:"choice",t:"You learn a brand-new skill best by…",opts:[
+  {t:"Watching someone demonstrate it",ls:"visual"},
+  {t:"Listening and talking it through",ls:"auditory"},
+  {t:"Reading and taking notes",ls:"readwrite"},
+  {t:"Just trying it hands-on",ls:"kinesthetic"}]},
+{ph:4,ty:"duo",t:"You'd rather study for a tough exam…",a:{k:"Alone",t:"On my own, my way",ls:"solo",ax:{ind:1}},b:{k:"Together",t:"In a group, bouncing ideas",ls:"social",ax:{soc:1}}},
+{ph:4,ty:"choice",t:"A new concept clicks for you when it's…",opts:[
+  {t:"Drawn as a diagram or map",ls:"visual"},
+  {t:"Explained out loud in a story",ls:"auditory"},
+  {t:"Written step-by-step",ls:"readwrite"},
+  {t:"Learned by doing a real example",ls:"kinesthetic"}]},
+
+/* PHASE 5 — APTITUDE SELF-CHECK */
+{ph:5,ty:"slider",t:"How confident are you with numbers & calculation?",left:"Not my strength",right:"Very strong",ap:"numerical"},
+{ph:5,ty:"slider",t:"How strong is your reading, writing & vocabulary?",left:"Not my strength",right:"Very strong",ap:"verbal"},
+{ph:5,ty:"slider",t:"How good are you at visualising shapes & space in your head?",left:"Not my strength",right:"Very strong",ap:"spatial"},
+{ph:5,ty:"slider",t:"How well do you spot patterns & reason step-by-step?",left:"Not my strength",right:"Very strong",ap:"logical"},
+{ph:5,ty:"duo",t:"A genuinely tricky puzzle is more fun when it's about…",a:{k:"Logic",t:"Numbers, code or proof",ax:{ana:1},ap:{numerical:1}},b:{k:"Words",t:"Language, argument or people",ax:{soc:1},ap:{verbal:1}}}
+];
+
+/* probe items injected adaptively by dominant axis */
+const PROBES = {
+  ana:{ph:6,ty:"duo",t:"You're clearly analytical. Which pulls harder?",a:{k:"Pure",t:"Abstract theory & research",ax:{ana:2},dom:{research:1}},b:{k:"Applied",t:"Solving real-world problems fast",ax:{ana:1,ent:1}}},
+  cre:{ph:6,ty:"duo",t:"You've got a creative streak. Which excites you more?",a:{k:"Visual",t:"Designing how things look & feel",ax:{cre:2},dom:{design:1}},b:{k:"Story",t:"Ideas, narrative & content",ax:{cre:1},dom:{communication:1}}},
+  soc:{ph:6,ty:"duo",t:"People are clearly your strength. Which fits better?",a:{k:"Care",t:"One-to-one helping & support",ax:{soc:2},dom:{healthcare:1}},b:{k:"Lead",t:"Rallying and directing groups",ax:{soc:1,led:1},dom:{leadership:1}}},
+  ent:{ph:6,ty:"duo",t:"You're enterprising. Pick your arena:",a:{k:"Venture",t:"Start something of my own",ax:{ent:2,rsk:1},dom:{entrepreneurship:1}},b:{k:"Scale",t:"Grow a business from inside",ax:{ent:1,led:1},dom:{business:1}}},
+  led:{ph:6,ty:"duo",t:"Leadership suits you. Which kind?",a:{k:"Mission",t:"Lead for a cause or country",ax:{led:2,imp:1},dom:{publicservice:1}},b:{k:"Market",t:"Lead a team or company",ax:{led:1,ent:1},dom:{business:1}}},
+  han:{ph:6,ty:"duo",t:"You like working hands-on. Which world?",a:{k:"Make",t:"Build, craft & repair real things",ax:{han:2}},b:{k:"Machine",t:"Run machines, labs or field tech",ax:{han:1,ana:1}}},
+  imp:{ph:6,ty:"duo",t:"Purpose drives you. Where does it point?",a:{k:"Planet",t:"Environment & sustainability",ax:{imp:2},dom:{socialimpact:1}},b:{k:"People",t:"Health, education or community",ax:{imp:1,soc:1},dom:{publicservice:1}}}
+};
+
+/* ==================== CAREERS EXPLORER ==================== */
+const chipsEl=document.getElementById('chips'),gridEl=document.getElementById('cardGrid'),
+      emptyEl=document.getElementById('empty'),countEl=document.getElementById('count'),
+      searchEl=document.getElementById('search');
+let activeCat='all',query='';
+document.getElementById('statCareers').textContent=CAREERS.length+'+';
+
+function buildChips(){
+  const all=document.createElement('div');all.className='chip on';all.dataset.cat='all';all.textContent='All fields';
+  chipsEl.appendChild(all);
+  Object.entries(CATS).forEach(([k,v])=>{
+    const c=document.createElement('div');c.className='chip';c.dataset.cat=k;c.textContent=v;chipsEl.appendChild(c);
+  });
+  chipsEl.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    chipsEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');activeCat=c.dataset.cat;renderCareers();
+  }));
+}
+function renderCareers(){
+  gridEl.innerHTML='';
+  const q=query.trim().toLowerCase();
+  const list=CAREERS.filter(x=>{
+    const okCat=activeCat==='all'||x.c===activeCat;
+    const okQ=!q||x.n.toLowerCase().includes(q)||x.b.toLowerCase().includes(q)||CATS[x.c].toLowerCase().includes(q)||x.dm.some(d=>DOMAINS[d].toLowerCase().includes(q));
+    return okCat&&okQ;
+  });
+  countEl.textContent=list.length+' '+(list.length===1?'career':'careers');
+  emptyEl.style.display=list.length?'none':'block';
+  list.forEach((x,i)=>{
+    const card=document.createElement('div');card.className='card';
+    card.style.animation=`fadeUp .5s ${Math.min(i*0.02,0.4)}s both`;
+    card.innerHTML=`<div class="cat">${CATS[x.c]}</div><h3>${x.n}</h3><div class="blurb">${x.b}</div>
+      <div class="meta"><span class="tag sal">${x.sal}</span><span class="tag dem">${x.dem}</span><span class="tag">${x.gr}</span></div>`;
+    card.addEventListener('click',()=>openModal(x));
+    gridEl.appendChild(card);
+  });
+}
+searchEl.addEventListener('input',e=>{query=e.target.value;renderCareers();});
+
+const modal=document.getElementById('modal');
+function openModal(x){
+  document.getElementById('mCat').textContent=CATS[x.c];
+  document.getElementById('mName').textContent=x.n;
+  document.getElementById('mBlurb').textContent=x.b;
+  const topAx=AX.map(a=>[a,x.v[AX.indexOf(a)]]).sort((p,r)=>r[1]-p[1]).slice(0,3).map(p=>AXLBL[p[0]]).join(" · ");
+  const rows=[["Key skills",x.sk],["Fit traits",x.tr],["Degree",x.dg],["Entrance exam",x.ex],
+    ["Top colleges",x.co],["Salary (₹)",x.sal],["Demand",x.dem],["Growth",x.gr],
+    ["Plays to",topAx],["Interest match",x.dm.map(d=>DOMAINS[d]).join(" · ")]];
+  document.getElementById('mDl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  modal.classList.add('open');
+}
+document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+buildChips();renderCareers();
+
+/* ==================== ASSESSMENT FLOW ==================== */
+const PHASES={1:"Interests",2:"Personality",3:"Drivers",4:"Learning style",5:"Aptitude",6:"Deep dive"};
+let QUEUE=QBANK.slice();      // working list (probes injected after base)
+let probesAdded=false;
+let cur=0;
+let ANS={};                   // index → answer payload
+
+const elTitle=document.getElementById('aTitle'),elPhase=document.getElementById('phaseTag'),
+      elProg=document.getElementById('prog'),elNum=document.getElementById('qNum'),
+      elText=document.getElementById('qText'),elZone=document.getElementById('inputZone'),
+      elBack=document.getElementById('backBtn'),elNext=document.getElementById('nextBtn'),
+      elReset=document.getElementById('resetBtn');
+
+const LK=[["1","Strongly disagree"],["2","Disagree"],["3","Neutral"],["4","Agree"],["5","Strongly agree"]];
+
+function renderQ(){
+  const q=QUEUE[cur];
+  elZone.innerHTML='';
+  document.getElementById('qArea').style.animation='none';void document.getElementById('qArea').offsetWidth;
+  document.getElementById('qArea').style.animation='fadeUp .4s both';
+  elPhase.textContent=`Phase ${q.ph>5?5:q.ph} · ${PHASES[q.ph]}`;
+  elNum.textContent=`Question ${cur+1} of ${QUEUE.length}`;
+  elText.textContent=q.t;
+  elProg.style.width=(cur/QUEUE.length*100)+'%';
+  elBack.disabled=cur===0;
+  const a=ANS[cur];
+
+  if(q.ty==="likert"){
+    const wrap=document.createElement('div');wrap.className='likert';
+    LK.forEach(([v,lbl])=>{
+      const b=document.createElement('div');b.className='lk'+(a==v?' sel':'');
+      b.innerHTML=`<div class="lk-ico">${v}</div><div class="lk-lbl">${lbl}</div>`;
+      b.addEventListener('click',()=>{ANS[cur]=v;advance();});
+      wrap.appendChild(b);
+    });
+    elZone.appendChild(wrap);
+  }
+  else if(q.ty==="duo"){
+    const wrap=document.createElement('div');wrap.className='duo';
+    [["a",q.a],["b",q.b]].forEach(([key,o])=>{
+      const b=document.createElement('div');b.className='opt'+(a===key?' sel':'');
+      b.innerHTML=`<div class="opt-k">${o.k}</div><div class="opt-t">${o.t}</div>`;
+      b.addEventListener('click',()=>{ANS[cur]=key;advance();});
+      wrap.appendChild(b);
+    });
+    elZone.appendChild(wrap);
+  }
+  else if(q.ty==="slider"){
+    const def=(a!=null)?a:50;
+    const wrap=document.createElement('div');wrap.className='slide-wrap';
+    wrap.innerHTML=`<div class="slide-ends"><span>${q.left}</span><span>${q.right}</span></div>
+      <input type="range" min="0" max="100" value="${def}" class="sl" id="slEl">
+      <div class="slide-val" id="slVal">${def}</div>`;
+    elZone.appendChild(wrap);
+    const sl=wrap.querySelector('#slEl'),sv=wrap.querySelector('#slVal');
+    sl.addEventListener('input',()=>{sv.textContent=sl.value;ANS[cur]=+sl.value;});
+    if(a==null)ANS[cur]=def;
+  }
+  else if(q.ty==="choice"){
+    const wrap=document.createElement('div');wrap.className='choices';
+    q.opts.forEach((o,i)=>{
+      const b=document.createElement('div');b.className='choice'+(a===i?' sel':'');
+      b.innerHTML=`<div class="box">${a===i?'✓':''}</div><div class="c-t">${o.t}</div>`;
+      b.addEventListener('click',()=>{ANS[cur]=i;advance();});
+      wrap.appendChild(b);
+    });
+    elZone.appendChild(wrap);
+  }
+  // slider/multi need explicit Next; others auto-advance
+  elNext.textContent=(q.ty==="slider")?"Continue →":"Skip →";
+  saveProgress();
+}
+
+function advance(){
+  // inject probes once the base bank is answered
+  if(!probesAdded && cur>=QBANK.length-1){
+    injectProbes(); probesAdded=true;
+  }
+  if(cur<QUEUE.length-1){cur++;renderQ();}
+  else finish();
+}
+elNext.addEventListener('click',advance);
+elBack.addEventListener('click',()=>{if(cur>0){cur--;renderQ();}});
+elReset.addEventListener('click',hardReset);
+
+function injectProbes(){
+  // compute provisional axis leaders from current answers, add top-2 probes
+  const prof=scoreAxes();
+  const order=AX.slice().sort((a,b)=>prof.ax[b]-prof.ax[a]);
+  const picks=order.filter(a=>PROBES[a]).slice(0,2);
+  picks.forEach(a=>QUEUE.push(PROBES[a]));
+}
+
+/* ==================== SCORING ==================== */
+function scoreAxes(){
+  const sum={},cnt={};AX.forEach(a=>{sum[a]=0;cnt[a]=0;});
+  const dsum={},dcnt={};Object.keys(DOMAINS).forEach(d=>{dsum[d]=0;dcnt[d]=0;});
+  const ls={visual:0,auditory:0,readwrite:0,kinesthetic:0,solo:0,social:0};
+  const ap={numerical:50,verbal:50,spatial:50,logical:50};
+  const drv={money:0,mobility:0,composure:0,impact:0};
+
+  QUEUE.forEach((q,i)=>{
+    const a=ANS[i]; if(a==null) return;
+    if(q.ty==="likert"){
+      const val=+a; // 1..5
+      if(q.ax)for(const k in q.ax){sum[k]+=val*q.ax[k];cnt[k]+=5*Math.abs(q.ax[k]);}
+      if(q.dom)for(const k in q.dom){dsum[k]+=val*q.dom[k];dcnt[k]+=5*Math.abs(q.dom[k]);}
+      if(q.drv)for(const k in q.drv){drv[k]+= (val-1)/4;}
+    }
+    else if(q.ty==="duo"){
+      const o=q[a];
+      if(o.ax)for(const k in o.ax){sum[k]+=5*o.ax[k];cnt[k]+=5*o.ax[k];}
+      if(o.dom)for(const k in o.dom){dsum[k]+=5*o.dom[k];dcnt[k]+=5*o.dom[k];}
+      if(o.ls)ls[o.ls]+=1;
+      if(o.ap)for(const k in o.ap){ap[k]=Math.min(100,ap[k]+12*o.ap[k]);}
+    }
+    else if(q.ty==="slider"){
+      if(q.ax){sum[q.ax]+= (+a/100)*5; cnt[q.ax]+=5;}
+      if(q.ap){ap[q.ap]=+a;}
+    }
+    else if(q.ty==="choice"){
+      const o=q.opts[a]; if(o&&o.ls)ls[o.ls]+=1;
+    }
+  });
+  const axPct={};AX.forEach(a=>{axPct[a]=cnt[a]?Math.round(Math.max(0,Math.min(100,sum[a]/cnt[a]*100))):40;});
+  const domPct={};Object.keys(DOMAINS).forEach(d=>{domPct[d]=dcnt[d]?Math.round(Math.max(0,Math.min(100,dsum[d]/dcnt[d]*100))):30;});
+  return {ax:axPct,dom:domPct,ls,ap,drv};
+}
+
+/* explainable career match */
+function matchCareers(P){
+  const uv=AX.map(a=>P.ax[a]);
+  return CAREERS.map(c=>{
+    // weighted similarity: 1 - normalized distance, axes the career cares about weigh more
+    let wsum=0,dsum=0;
+    AX.forEach((a,i)=>{
+      const w=0.4+0.6*(c.v[i]/100);            // career emphasises high-value axes
+      const diff=Math.abs(uv[i]-c.v[i])/100;
+      dsum+=w*diff;wsum+=w;
+    });
+    const sim=1-(dsum/wsum);                    // 0..1
+    const domOverlap=c.dm.reduce((s,d)=>s+(P.dom[d]||0),0)/c.dm.length/100; // 0..1
+    let fit=Math.round((sim*0.7+domOverlap*0.3)*100);
+    // reasons
+    const reasons=[];
+    AX.forEach((a,i)=>{
+      if(c.v[i]>=68 && P.ax[a]>=62) reasons.push(`Your ${AXLBL[a].toLowerCase()} strength fits a field that rewards it`);
+    });
+    c.dm.forEach(d=>{ if((P.dom[d]||0)>=65) reasons.push(`Strong interest in ${DOMAINS[d].toLowerCase()}`);});
+    // caution flags
+    const flags=[];
+    AX.forEach((a,i)=>{
+      if(c.v[i]>=72 && P.ax[a]<=38) flags.push(`This path leans hard on ${AXLBL[a].toLowerCase()}, which scored lower for you`);
+    });
+    const conf = reasons.length>=3?"High confidence":reasons.length===2?"Good confidence":"Worth exploring";
+    return {c,fit:Math.max(20,Math.min(99,fit)),reasons:[...new Set(reasons)].slice(0,4),flags:flags.slice(0,2),conf};
+  }).sort((a,b)=>b.fit-a.fit);
+}
+
+function archetype(P){
+  const top=AX.slice().sort((a,b)=>P.ax[b]-P.ax[a]).slice(0,3);
+  const NAMES={
+    ana:"the Analyst",cre:"the Maker",soc:"the Connector",han:"the Builder",ent:"the Founder",
+    str:"the Organiser",rsk:"the Explorer",ind:"the Independent",led:"the Leader",imp:"the Changemaker"
+  };
+  const lead=top[0];
+  const blendN={ana:"sharp, evidence-led mind",cre:"strong creative drive",soc:"people-first instinct",han:"hands-on, practical bent",ent:"enterprising, opportunity-seeking streak",str:"organised, dependable approach",rsk:"appetite for bold bets",ind:"need for autonomy",led:"natural pull toward leading",imp:"deep sense of purpose"};
+  return {
+    title:NAMES[lead],
+    sub:`You combine a ${blendN[top[0]]} with a ${blendN[top[1]]} and a ${blendN[top[2]]}. That mix points toward work where you can ${leadVerb(lead)} — your matches below reflect it.`,
+    top
+  };
+}
+function leadVerb(a){return {ana:"reason through hard problems",cre:"design and create",soc:"work closely with people",han:"build tangible things",ent:"create ventures and value",str:"bring order and reliability",rsk:"take meaningful risks",ind:"shape your own path",led:"lead and direct",imp:"make a real difference"}[a];}
+
+/* ==================== RESULTS ==================== */
+let LASTP=null,LASTMATCH=null;
+const gate=document.getElementById('gate'),rwrap=document.getElementById('resultsWrap');
+
+function finish(){
+  elProg.style.width='100%';
+  const P=scoreAxes();LASTP=P;
+  const matches=matchCareers(P);LASTMATCH=matches;
+  const arch=archetype(P);
+  renderProfile(P,arch);
+  renderMatches(matches);
+  renderRoadmap(P,matches);
+  renderParent(P,matches,arch);
+  renderAction(matches);
+  document.getElementById('assessShell').style.display='none';
+  gate.style.display='none';rwrap.classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+  saveProgress(true);
+}
+
+function barRow(label,pc,top){
+  return `<div class="bar${top?' top3':''}"><div class="nm">${label}</div><div class="track"><div class="fill" data-w="${Math.max(pc,3)}"></div></div><div class="pc">${pc}%</div></div>`;
+}
+function animateBars(scope){scope.querySelectorAll('.fill').forEach(f=>{const w=f.dataset.w;setTimeout(()=>f.style.width=w+'%',60);});}
+
+function renderProfile(P,arch){
+  const top3=arch.top;
+  const axBars=AX.slice().sort((a,b)=>P.ax[b]-P.ax[a]).map(a=>barRow(AXLBL[a],P.ax[a],top3.includes(a))).join('');
+  const domTop=Object.keys(DOMAINS).sort((a,b)=>P.dom[b]-P.dom[a]);
+  const domBars=domTop.slice(0,8).map((d,i)=>barRow(DOMAINS[d],P.dom[d],i<3)).join('');
+  const apBars=Object.keys(P.ap).map(k=>barRow(k[0].toUpperCase()+k.slice(1),P.ap[k],P.ap[k]>=70)).join('');
+  const lsLbl={visual:"Visual",auditory:"Auditory",readwrite:"Reading/Writing",kinesthetic:"Hands-on",solo:"Independent",social:"Collaborative"};
+  const lsPrimary=Object.entries(P.ls).filter(([k])=>["visual","auditory","readwrite","kinesthetic"].includes(k)).sort((a,b)=>b[1]-a[1])[0];
+  const lsSocial=(P.ls.social>=P.ls.solo)?"Collaborative":"Independent";
+  const moneyTxt=P.drv.money>=0.66?"high":P.drv.money>=0.4?"moderate":"lower";
+  const riskTxt=P.ax.rsk>=66?"high":P.ax.rsk>=40?"balanced":"security-leaning";
+  document.getElementById('pProfile').innerHTML=`
+    <div class="summary-card">
+      <div class="arch">You're <em>${arch.title}</em>.</div>
+      <div class="arch-sub">${arch.sub}</div>
+      <div class="riasec-line">
+        ${top3.map(a=>`<span class="rc">${AXLBL[a]}</span>`).join('')}
+        <span class="rc">Learns best: ${lsPrimary?lsLbl[lsPrimary[0]]:'—'}</span>
+        <span class="rc">${lsSocial}</span>
+      </div>
+    </div>
+    <div class="trait-grid">
+      <div class="trait-block"><h4>Your ten work-axes</h4>${axBars}</div>
+      <div class="trait-block"><h4>Strongest interests</h4>${domBars}</div>
+      <div class="trait-block"><h4>Aptitude self-profile</h4>${apBars}</div>
+      <div class="trait-block"><h4>What drives you</h4>
+        <div class="bipolar"><div class="bp-ends"><span>Security</span><span>Risk</span></div><div class="bp-track"><div class="bp-dot" data-l="${P.ax.rsk}"></div></div></div>
+        <div class="bipolar"><div class="bp-ends"><span>Team</span><span>Independent</span></div><div class="bp-track"><div class="bp-dot" data-l="${P.ax.ind}"></div></div></div>
+        <div class="bipolar"><div class="bp-ends"><span>Pragmatic</span><span>Purpose-led</span></div><div class="bp-track"><div class="bp-dot" data-l="${P.ax.imp}"></div></div></div>
+        <p style="font-size:13.5px;color:#3a3328;margin-top:14px">Money is a <b>${moneyTxt}</b> priority for you, and your risk appetite is <b>${riskTxt}</b>. Keep both in mind when weighing the matches.</p>
+      </div>
+    </div>`;
+  const pp=document.getElementById('pProfile');animateBars(pp);
+  pp.querySelectorAll('.bp-dot').forEach(d=>setTimeout(()=>d.style.left=d.dataset.l+'%',80));
+}
+
+function renderMatches(matches){
+  const top=matches.slice(0,10);
+  const html=top.map((m,idx)=>{
+    const why=m.reasons.length?`<div class="why"><h5>Why it fits</h5><ul>${m.reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div>`
+      :`<div class="why"><h5>Why it fits</h5><ul><li>A reasonable all-round match — explore it to see if it resonates</li></ul></div>`;
+    const flag=m.flags.length?`<div class="flag">⚠ ${m.flags.join(' · ')}</div>`:'';
+    const c=m.c;
+    return `<div class="match${m.flags.length?' caution':''}">
+      <div class="match-head">
+        <div class="fit">${m.fit}<small>FIT</small></div>
+        <div class="mt"><h4>${c.n}</h4><div class="mc">${CATS[c.c]}</div></div>
+        <span class="conf">${m.conf}</span><span class="chev">›</span>
+      </div>
+      <div class="match-body"><div class="inner">
+        <p style="font-size:14.5px;color:#3a3328">${c.b}</p>
+        ${why}${flag}
+        <dl><dt>Degree</dt><dd>${c.dg}</dd><dt>Entrance</dt><dd>${c.ex}</dd><dt>Colleges</dt><dd>${c.co}</dd><dt>Salary</dt><dd>${c.sal}</dd><dt>Outlook</dt><dd>${c.dem} · ${c.gr} growth</dd></dl>
+      </div></div>
+    </div>`;
+  }).join('');
+  const pane=document.getElementById('pMatches');
+  pane.innerHTML=`<p style="max-width:60ch;color:#3a3328;margin-bottom:22px">Your ten strongest matches, scored 0–100 and ranked. Tap any card for the reasoning, the route in, and an honest note on where it might stretch you. A lower score isn't a "no" — it's a "look closer."</p>${html}`;
+  pane.querySelectorAll('.match').forEach(el=>{
+    el.querySelector('.match-head').addEventListener('click',()=>{
+      const body=el.querySelector('.match-body'),open=el.classList.contains('open');
+      el.classList.toggle('open');body.style.maxHeight=open?null:body.scrollHeight+'px';
+    });
+  });
+}
+
+/* ---- roadmap engine: tailors each step to a career's real route ---- */
+function capitalize(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function careerFacts(c){
+  const ex=(c.ex||'').toLowerCase(), dg=(c.dg||'').toLowerCase(), cat=c.c;
+  const f={};
+  if(/no exam/.test(ex)) f.entry='none';
+  else if(/nata|uceed|ceed|\bnid\b|nift/.test(ex)) f.entry='portfolio';
+  else if(/upsc|\bnda\b|\bssb\b|\bcds\b/.test(ex)) f.entry='services';
+  else if(/\biti\b|polytechnic/.test(ex)) f.entry='iti';
+  else if(/clat/.test(ex)) f.entry='law';
+  else if(/dgca/.test(ex)) f.entry='licence';
+  else if(/imu/.test(ex)) f.entry='maritime';
+  else f.entry='exam';
+  f.pg = /\bmd\b|\bms\b|m\.s|\bpg\b|phd|m\.sc|mba|m\.phil|mds|llm|mpt|mph|m\.plan|m\.des/.test(dg) || ['B','C','G','O'].includes(cat);
+  if(/mbbs/.test(dg)) f.lic='complete your rotating internship and register with the State Medical Council';
+  else if(cat==='B') f.lic='complete the clinical hours and registration your allied-health field requires';
+  else if(/\bca\b|chartered/.test(dg)) f.lic='clear the CA articleship (≈3 yrs) alongside the exam groups';
+  else if(/company secretary|\bcs\b/.test(dg)) f.lic='complete CS training and earn ICSI membership';
+  else if(cat==='P') f.lic='clear the All-India Bar Exam and enrol with the Bar Council';
+  else if(/psycholog|counsel/.test((c.n||'').toLowerCase())) f.lic='complete RCI-recognised clinical training and registration';
+  else if(f.entry==='services') f.lic='clear the SSB interview and complete academy training';
+  else if(f.entry==='licence') f.lic='clear DGCA medicals, exams and the required flight/maintenance hours';
+  else if(f.entry==='iti') f.lic='finish the apprenticeship and earn the trade certification (NCVT / NSQF)';
+  else if(f.entry==='maritime') f.lic='clear the pre-sea training and certificate of competency';
+  else f.lic=null;
+  if(f.entry==='services') f.launch='take up your commission and first posting';
+  else if(cat==='L') f.launch='launch the venture and chase first real traction';
+  else if(['S','T'].includes(cat)) f.launch='turn your portfolio into steady paying clients or sponsors';
+  else if(/mbbs/.test(dg)) f.launch='enter PG (NEET-PG) or begin practice as a registered doctor';
+  else if(f.pg) f.launch='convert into a PG seat — or a strong first role';
+  else f.launch='convert internships into a first full-time role or your own practice';
+  if(cat==='L') f.type='Founder & venture route';
+  else if(cat==='S') f.type='Creator-economy route';
+  else if(cat==='T') f.type='Independent / freelance route';
+  else if(cat==='G') f.type='Research & academia route';
+  else f.type={exam:'Exam-led professional route',portfolio:'Portfolio-led creative route',services:'Services & selection route',iti:'Skill-trade & apprenticeship route',none:'Self-built route',law:'Law & advocacy route',licence:'Licence & certification route',maritime:'Maritime officer route'}[f.entry]||'Professional route';
+  return f;
+}
+function roadmapNodes(c){
+  const f=careerFacts(c), col=(c.co||'').split(',')[0].trim(), Y=[];
+  let prep;
+  if(f.entry==='exam') prep=[`Lock disciplined prep for ${c.ex}; aim for the cut-off that opens ${col}`,`Double down on the subjects this path leans on — ${c.sk}`,`Shortlist 8–10 colleges across reach / match / safe`,`Talk to 2 people already doing ${c.n.toLowerCase()} work to pressure-test the dream`];
+  else if(f.entry==='portfolio') prep=[`Start a portfolio for ${c.ex} — 5–6 strong, varied pieces`,`Sharpen the core craft: ${c.sk}`,`Study the test format and studios at ${col} and its peers`,`Get at least one honest portfolio review`];
+  else if(f.entry==='services') prep=[`Begin ${c.ex} foundation prep and a real fitness routine for the SSB`,`Build awareness, communication and visible leadership`,`Map the full selection timeline end to end`,`Speak to a serving or retired officer about the life`];
+  else if(f.entry==='iti') prep=[`Apply to an NCVT-approved ITI / polytechnic for ${c.dg}`,`Get hands-on with the practical basics: ${c.sk}`,`Find a workshop or local mentor in the trade`,`Pick a specialism with strong local demand`];
+  else if(f.entry==='law') prep=[`Prep seriously for CLAT; target ${col}`,`Build reading, logical-reasoning and current-affairs habits`,`Shortlist NLUs and strong law schools`,`Sit in on a court day or shadow a practising lawyer`];
+  else if(f.entry==='licence') prep=[`Clear the medicals and entrance steps for ${c.dg}`,`Build the discipline and focus this licence demands`,`Choose a reputable, DGCA-approved training school`,`Talk to working pilots / engineers about the real path`];
+  else if(f.entry==='maritime') prep=[`Prep for IMU-CET and meet the medical-fitness standards`,`Strengthen physics, maths and spoken English`,`Pick an approved maritime academy`,`Speak to a serving officer about life at sea`];
+  else prep=[`Skip the exam race — start building real skills and a public body of work now`,`Go deep on the core craft: ${c.sk}`,`Ship something small every single week`,`Find 2 people already doing this and learn how they began`];
+  Y.push({k:"Now → Class 12 result",h:"Choose the route & prepare",items:prep});
+
+  let y1;
+  if(f.entry==='none'||['S','T','L'].includes(c.c)) y1=[`Commit to a focused learning plan — self-taught or a relevant degree`,`Build one real project end to end every month`,`Start publishing publicly; feedback compounds fast`,`Keep a simple log / portfolio of everything you make`];
+  else if(f.entry==='iti') y1=[`Start the apprenticeship; master tools and safety first`,`Earn your first practical certifications`,`Shadow an experienced tradesperson on real jobs`,`Record every job and skill as you master it`];
+  else if(f.entry==='services') y1=[`Continue selection prep — or begin academy training if selected`,`Build physical and mental resilience deliberately`,`Strengthen general awareness and leadership exposure`,`Keep one civilian backup option warm`];
+  else y1=[`Secure admission via ${c.dg}; settle into the core curriculum`,`Build one concrete skill of the field each term — ${c.sk}`,`Join a club, lab or society tied to ${CATS[c.c].toLowerCase()}`,`Start a portfolio / log of what you make and learn`];
+  Y.push({k:"Year 1 — Foundation",h:"Get in & get oriented",items:y1});
+
+  let y2;
+  if(['S','T'].includes(c.c)) y2=[`Niche down — pick the lane where you can stand out`,`Get your first paid work or sponsorship, however small`,`Study exactly what the top 1% in your niche do`,`Build systems so you can publish consistently`];
+  else if(c.c==='L') y2=[`Turn the idea into a rough MVP and put it before real users`,`Talk to 20+ potential customers and listen hard`,`Find a co-founder or first teammate if you need one`,`Keep burn low and learning high`];
+  else if(f.entry==='iti') y2=[`Specialise in a high-demand sub-skill`,`Take an advanced NSQF certification`,`Start handling supervised real jobs`,`Build a local reputation for reliability`];
+  else y2=[`Take a focused certification or specialisation the field actually values`,`Land a first internship, live project or competition`,`Find a mentor; build a network beyond campus`,`Keep a genuine backup interest alive`];
+  Y.push({k:"Year 2 — Build depth",h:"From beginner to practitioner",items:y2});
+
+  let y3;
+  if(c.c==='L') y3=[`Chase real product–market fit — retention, not vanity metrics`,`Get first revenue or committed users`,`Build the numbers and story a partner or investor would back`,`Decide: bootstrap and grow, or raise to accelerate`];
+  else if(['S','T'].includes(c.c)) y3=[`Grow a real audience or a repeatable client pipeline`,`Raise your rates or diversify income streams`,`Build proof — case studies, testimonials, numbers`,`Decide whether to stay solo or build a small team`];
+  else y3=[`Land a substantial internship, research role or industry project`,`Ship something public — a project, paper, product or performance`,`Decide deliberately: specialise deeper, or pivot to an adjacent field`,`Begin prep for the next gate — ${f.pg?'PG entrance':'placements or launch'}`];
+  Y.push({k:"Year 3 — Prove it",h:"Real work, real evidence",items:y3});
+
+  const y4=[`Deepen your specialisation and the track record that proves it`,`Map the exact entry points — ${f.pg?'PG exams':'placements, roles or launch'} — and prep early`,`Grow your network where the real opportunities actually sit`,f.lic?`Start the formal step: ${f.lic}`:`Tighten the evidence that you're job-ready`];
+  Y.push({k:"Year 4 — Position",h:"Specialise & aim at the entry points",items:y4});
+
+  const y5=[`${capitalize(f.launch)}`,`Negotiate the offer, seat or terms you've earned`,`Set a 12-month review rhythm — careers compound over decades`,`Mentor someone a step behind; teaching consolidates mastery`];
+  Y.push({k:"Year 5 — Launch",h:"Step into the career",items:y5});
+  return {years:Y,facts:f};
+}
+function timelineHTML(years){return years.map(y=>`<div class="tl-node"><div class="tl-k">${y.k}</div><h4>${y.h}</h4><ul class="tl-list">${y.items.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');}
+function longRunwayNote(c){
+  const dg=(c.dg||'').toLowerCase();
+  if(/mbbs/.test(dg)) return "Medicine is a long game — these steps compress a 9–12 year path (MBBS, internship, NEET-PG, residency). Read each as a phase, not a calendar year.";
+  if(c.c==='G'||/phd/.test(dg)) return "Research runs long — a PhD alone is 4–6 years. Treat the steps as phases, not strict years.";
+  if(/\bca\b|chartered/.test(dg)) return "CA timelines hinge on clearing each exam group — often 4–6 years with articleship. Steps are phases, not fixed years.";
+  if(c.c==='P') return "Law is a 5-year integrated degree plus the bar — the steps below run alongside and beyond it.";
+  return null;
+}
+function renderRoadmap(P,matches){
+  const topName=matches[0].c.n;
+  let opts='';
+  Object.keys(CATS).forEach(cat=>{
+    const inCat=CAREERS.filter(c=>c.c===cat);
+    if(!inCat.length)return;
+    opts+=`<optgroup label="${CATS[cat]}">`+inCat.map(c=>`<option value="${c.n}"${c.n===topName?' selected':''}>${c.n}</option>`).join('')+`</optgroup>`;
+  });
+  document.getElementById('pRoad').innerHTML=`
+    <div class="road-pick">
+      <label class="rl" for="roadSel">Build a 5-year roadmap for</label>
+      <select id="roadSel" class="road-select">${opts}</select>
+    </div>
+    <div id="roadBadge"></div>
+    <p class="road-intro" id="roadIntro"></p>
+    <div id="roadNote"></div>
+    <div class="timeline" id="roadTimeline"></div>
+    <div class="pcard" style="margin-top:24px"><div class="pk">Your strongest matches</div><h4>Quick-pick from your best fits</h4><p>Tap one to map its five-year path instantly:</p><div class="riasec-line" id="roadChips">${matches.slice(0,4).map(m=>`<span class="rc road-chip" data-n="${m.c.n}">${m.c.n} · ${m.fit}</span>`).join('')}</div></div>`;
+  const sel=document.getElementById('roadSel');
+  function paint(name){
+    const c=CAREERS.find(x=>x.n===name)||matches[0].c;
+    const {years,facts}=roadmapNodes(c);
+    const isTop=(name===topName);
+    document.getElementById('roadBadge').innerHTML=`<span class="road-type">${facts.type}</span>`;
+    const exTxt=(c.ex==='No exam required')?'no entrance exam':c.ex;
+    document.getElementById('roadIntro').innerHTML=`A five-step path tailored to <b>${c.n}</b>${isTop?' — your strongest match':''}. Built from its real route: ${exTxt} · ${c.dg}.`;
+    const note=longRunwayNote(c);
+    document.getElementById('roadNote').innerHTML=note?`<div class="road-note">↳ ${note}</div>`:'';
+    document.getElementById('roadTimeline').innerHTML=timelineHTML(years);
+    sel.value=name;
+  }
+  sel.addEventListener('change',()=>paint(sel.value));
+  document.querySelectorAll('#roadChips .road-chip').forEach(ch=>ch.addEventListener('click',()=>paint(ch.dataset.n)));
+  paint(topName);
+}
+
+function renderParent(P,matches,arch){
+  const top3=matches.slice(0,3).map(m=>m.c.n);
+  const strengths=AX.slice().sort((a,b)=>P.ax[b]-P.ax[a]).slice(0,3).map(a=>AXLBL[a]);
+  const growth=AX.slice().sort((a,b)=>P.ax[a]-P.ax[b]).slice(0,2).map(a=>AXLBL[a]);
+  const moneyTxt=P.drv.money>=0.66?"values strong earning potential":"weighs meaning alongside money";
+  const riskTxt=P.ax.rsk>=66?"is comfortable with bold, less-certain paths":P.ax.rsk>=40?"likes a balance of stability and opportunity":"prefers stable, predictable paths";
+  document.getElementById('pParent').innerHTML=`
+    <div class="pcard"><div class="pk">For parents — the short version</div><h4>Your child reads as ${arch.title}</h4><p>${arch.sub}</p><p>The three careers that fit them best right now are <b>${top3.join('</b>, <b>')}</b>. None of these is a verdict — they're the strongest starting points for a conversation.</p></div>
+    <div class="pcard"><div class="pk">Strengths to lean into</div><h4>Where they're naturally strong</h4><p>${strengths.join(', ')} stood out clearly. These are the muscles to feed — through projects, exposure and encouragement, not pressure.</p></div>
+    <div class="pcard"><div class="pk">Where to support</div><h4>Areas that need a gentle push</h4><p>${growth.join(' and ')} scored lower. That's normal and developable — the goal is steady stretch, not anxiety. A short course, a mentor, or simply more practice usually moves these.</p></div>
+    <div class="pcard"><div class="pk">How they think about the future</div><h4>Money, risk & motivation</h4><p>Your child ${moneyTxt} and ${riskTxt}. Knowing this prevents a common mistake — pushing a secure-but-wrong path onto a risk-comfortable child, or vice-versa.</p></div>
+    <div class="pcard"><div class="pk">Investment view</div><h4>What the top path typically asks for</h4>
+      <div class="invest-row"><span>Primary route</span><b>${matches[0].c.dg}</b></div>
+      <div class="invest-row"><span>Key entrance</span><b>${matches[0].c.ex}</b></div>
+      <div class="invest-row"><span>Typical early salary</span><b>${matches[0].c.sal.split('→')[0].trim()} LPA range</b></div>
+      <div class="invest-row"><span>Demand outlook</span><b>${matches[0].c.dem}</b></div>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted)">Indicative only. Coaching, college tier and city change costs significantly — plan a realistic budget and explore scholarships and education loans early.</p></div>
+    <div class="dodont">
+      <div class="dd do"><h5>Do</h5><ul><li>Treat this as a map of options, not a final answer</li><li>Expose them to people actually doing these jobs</li><li>Let them test a path through a small project first</li><li>Keep the #2 and #3 options genuinely open</li></ul></div>
+      <div class="dd dont"><h5>Don't</h5><ul><li>Override their strongest interests for prestige alone</li><li>Compare them to siblings or other children</li><li>Lock everything onto a single high-pressure exam</li><li>Treat a low score as a door permanently closed</li></ul></div>
+    </div>`;
+}
+
+function renderAction(matches){
+  const top=matches[0].c;
+  const groups=[
+    {h:"This month",k:"Start now",tasks:[`Read 3 day-in-the-life accounts of ${top.n}`,`Map the exact entrance path: ${top.ex}`,`List the 5 skills this career rewards and rate yourself on each`,`Find one person in the field to message or follow`]},
+    {h:"This quarter",k:"Build momentum",tasks:[`Finish one beginner course in this field`,`Shortlist 10 target colleges with cut-offs and deadlines`,`Start a small project you can show later`,`Try the #2 match (${matches[1].c.n}) for a week to compare`]},
+    {h:"This year",k:"Prove direction",tasks:[`Sit a mock / actual entrance attempt`,`Complete one internship, volunteering stint or live project`,`Get feedback from a teacher, mentor or counsellor`,`Write a one-page plan for the next two years`]}
+  ];
+  const pane=document.getElementById('pAction');
+  pane.innerHTML=`<p class="act-intro">A working checklist toward <b>${top.n}</b>. Tick things off as you go — your progress is saved on this device.</p>
+    <div class="act-meter"><div class="track"><div class="fill" id="actFill"></div></div><span class="lab" id="actLab">0% done</span></div>
+    ${groups.map((g,gi)=>`<div class="act-group"><div class="act-group-head"><h4>${g.h}</h4><span class="agk">${g.k}</span></div>${g.tasks.map((t,ti)=>`<div class="task" data-id="g${gi}t${ti}"><div class="tbox"></div><div class="tt">${t}</div></div>`).join('')}</div>`).join('')}`;
+  const done=loadTasks();
+  pane.querySelectorAll('.task').forEach(t=>{
+    if(done[t.dataset.id]){t.classList.add('done');t.querySelector('.tbox').textContent='✓';}
+    t.addEventListener('click',()=>{t.classList.toggle('done');const on=t.classList.contains('done');t.querySelector('.tbox').textContent=on?'✓':'';const d=loadTasks();d[t.dataset.id]=on;saveTasks(d);updateMeter(pane);});
+  });
+  updateMeter(pane);
+}
+function updateMeter(pane){const all=pane.querySelectorAll('.task'),done=pane.querySelectorAll('.task.done');const pc=all.length?Math.round(done.length/all.length*100):0;pane.querySelector('#actFill').style.width=pc+'%';pane.querySelector('#actLab').textContent=pc+'% done';}
+
+/* tabs */
+document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  t.classList.add('on');const pane=document.getElementById(t.dataset.pane);pane.classList.add('on');
+  if(t.dataset.pane==='pProfile')animateBars(pane);
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.getElementById('retake').addEventListener('click',hardReset);
+document.getElementById('printBtn').addEventListener('click',downloadPDF);
+function downloadPDF(){
+  const btn=document.getElementById('printBtn');
+  const wrap=document.getElementById('resultsWrap');
+  const tabs=document.getElementById('tabs');
+  const btnRow=btn.parentElement;
+  const panes=[...document.querySelectorAll('.pane')];
+  const matchBodies=[...document.querySelectorAll('.match-body')];
+  // if the library failed to load (e.g. offline), fall back to the print dialog
+  if(typeof html2pdf==='undefined'){
+    alert("Couldn't load the PDF tool (you may be offline). Opening your browser's print box — choose \u201CSave as PDF\u201D as the destination.");
+    window.print();return;
+  }
+  // remember current state, then expand the WHOLE report for one clean PDF
+  const sTabs=tabs.style.display,sRow=btnRow.style.display;
+  const sPane=panes.map(p=>p.style.display);
+  const sBody=matchBodies.map(b=>b.style.maxHeight);
+  tabs.style.display='none';btnRow.style.display='none';
+  panes.forEach(p=>p.style.display='block');
+  matchBodies.forEach(b=>{b.style.maxHeight='none';});
+  document.body.classList.add('pdf-on');
+  btn.textContent='Building PDF…';btn.disabled=true;
+
+  const restore=()=>{
+    tabs.style.display=sTabs;btnRow.style.display=sRow;
+    panes.forEach((p,i)=>p.style.display=sPane[i]);
+    matchBodies.forEach((b,i)=>{b.style.maxHeight=sBody[i];});
+    document.body.classList.remove('pdf-on');
+    btn.textContent='Download PDF ⤓';btn.disabled=false;
+  };
+  const opt={
+    margin:[10,10,12,10],
+    filename:'Career-Compass-Report.pdf',
+    image:{type:'jpeg',quality:0.96},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#f4eee1',windowWidth:wrap.scrollWidth},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css','legacy'],avoid:['.match','.pcard','.tl-node','.trait-block']}
+  };
+  // small delay so the expanded layout settles before capture
+  setTimeout(()=>{
+    html2pdf().set(opt).from(wrap).save().then(restore).catch(()=>{restore();window.print();});
+  },80);
+}
+
+/* persistence */
+function saveProgress(done){try{localStorage.setItem('cc_state',JSON.stringify({ANS,done:!!done}));}catch(e){}}
+function loadTasks(){try{return JSON.parse(localStorage.getItem('cc_tasks')||'{}');}catch(e){return{};}}
+function saveTasks(d){try{localStorage.setItem('cc_tasks',JSON.stringify(d));}catch(e){}}
+function hardReset(){try{localStorage.removeItem('cc_state');}catch(e){}QUEUE=QBANK.slice();probesAdded=false;cur=0;ANS={};rwrap.classList.remove('show');gate.style.display='none';document.getElementById('assessShell').style.display='block';renderQ();document.getElementById('assessment').scrollIntoView({behavior:'smooth'});}
+function restore(){
+  try{
+    const s=JSON.parse(localStorage.getItem('cc_state'));
+    if(s&&s.done&&s.ANS){
+      ANS=s.ANS;probesAdded=true;QUEUE=QBANK.slice();
+      const prof=scoreAxes();const order=AX.slice().sort((a,b)=>prof.ax[b]-prof.ax[a]);
+      order.filter(a=>PROBES[a]).slice(0,2).forEach(a=>QUEUE.push(PROBES[a]));
+      finish();return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+/* method accordion */
+const METHOD=[
+  {h:"What it measures",ix:"01",p:"Five phases — interests, personality, drivers, learning style and an aptitude self-check — plus a short adaptive deep-dive on your two most distinctive traits. Together these resolve into ten work-axes and twelve interest domains."},
+  {h:"How careers are matched",ix:"02",p:"Every one of the 100+ careers carries a hidden 10-axis profile. Your profile is compared against each using a weighted similarity — axes a career truly depends on count for more — then blended with how strongly your interests overlap that field (70% fit, 30% interest). That's the 0–100 score."},
+  {h:"Why it's explainable",ix:"03",p:"No black box. Each match lists the specific strengths and interests that earned its score, and flags honestly where a path leans on something you scored lower in. You can see — and argue with — every reason."},
+  {h:"Confidence & honesty",ix:"04",p:"A confidence label reflects how many independent signals point the same way. Low-scoring careers are never hidden; they're framed as \u201Clook closer,\u201D because a 70 you love beats a 90 you don't."},
+  {h:"What it is not",ix:"05",p:"A snapshot of today, not a fixed identity. It can't measure grit, luck or how much you'll grow. Treat it as the opening move in a conversation with a counsellor, mentor or parent — never the last word."}
+];
+const accEl=document.getElementById('acc');
+accEl.innerHTML=METHOD.map(m=>`<div class="item"><div class="head"><span class="ix">${m.ix}</span><h3>${m.h}</h3><span class="plus" style="margin-left:auto;font-family:var(--mono);color:var(--accent)">+</span></div><div class="panel"><div class="panel-in" style="padding:0 22px 22px;color:#3a3328;font-size:14.5px;max-width:64ch">${m.p}</div></div></div>`).join('');
+document.querySelectorAll('#acc .head').forEach(h=>h.addEventListener('click',()=>{
+  const item=h.parentElement,panel=item.querySelector('.panel'),open=item.classList.contains('open');
+  document.querySelectorAll('#acc .item').forEach(it=>{it.classList.remove('open');it.querySelector('.panel').style.maxHeight=null;const p=it.querySelector('.plus');if(p)p.textContent='+';});
+  if(!open){item.classList.add('open');panel.style.maxHeight=panel.scrollHeight+'px';const p=h.querySelector('.plus');if(p)p.textContent='–';}
+}));
+
+/* nav / reveal */
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const navLinks=[...nav.querySelectorAll('a')];
+const navSecs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===id));}});},{rootMargin:'-45% 0px -50% 0px'});
+navSecs.forEach(s=>s&&navObs.observe(s));
+const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*0.06)+'s';rvObs.observe(el);});
+
+/* keyframes */
+const st=document.createElement('style');
+st.textContent='@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}';
+document.head.appendChild(st);
+
+/* boot */
+if(!restore()){ renderQ(); }
+</script>
+<!-- ================================================================
+     CAREER COMPASS · AI COUNSELLOR MODULE
+     ----------------------------------------------------------------
+     HOW TO INSTALL:
+     Paste this ENTIRE block into index.html just before </body>
+     (after the existing main <script>, so it can read CAREERS,
+     CATS, DOMAINS, AX, AXLBL, LASTP and LASTMATCH).
+
+     HOW IT WORKS:
+     · Floating "Ask the Counsellor" button, bottom-right.
+     · Chat panel styled with the site's existing design tokens.
+     · The AI is grounded in the site's own career database AND the
+       student's assessment results (if they've completed it), so
+       answers are personalised — "given YOUR profile…"
+     · Conversation memory within the session.
+
+     DEPLOYMENT NOTE (important):
+     · Inside Claude.ai (artifact preview): works as-is, no key.
+     · On careercompass.in.net: browsers cannot call the Anthropic
+       API directly. Deploy the tiny Cloudflare Worker proxy at the
+       bottom of this file, then change AI_ENDPOINT to your worker
+       URL. Nothing else changes.
+     ================================================================ -->
+
+<style>
+  /* ---- AI Counsellor · uses the site's existing CSS variables ---- */
+  .ai-fab{
+    position:fixed;right:22px;bottom:22px;z-index:600;
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);
+    border-radius:40px;padding:14px 20px;cursor:pointer;
+    box-shadow:5px 6px 0 rgba(25,21,16,.85);transition:.18s;
+  }
+  .ai-fab:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+  .ai-fab .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-3);animation:aiPulse 1.8s infinite}
+  @keyframes aiPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+
+  .ai-panel{
+    position:fixed;right:22px;bottom:22px;z-index:650;
+    width:min(420px,calc(100vw - 32px));height:min(620px,calc(100vh - 90px));
+    background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);
+    box-shadow:10px 12px 0 rgba(25,21,16,.9);
+    display:none;flex-direction:column;overflow:hidden;
+  }
+  .ai-panel.open{display:flex;animation:fadeUp .3s both}
+
+  .ai-head{
+    padding:16px 18px;border-bottom:1.5px solid var(--line);background:var(--paper-2);
+    display:flex;align-items:center;gap:12px;
+  }
+  .ai-head .mark{
+    width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;flex:none;
+    display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:15px;
+    background:var(--paper);
+  }
+  .ai-head .t h4{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.1}
+  .ai-head .t .s{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-top:3px}
+  .ai-close{margin-left:auto;border:1.5px solid var(--ink);background:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;flex:none}
+  .ai-close:hover{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+  .ai-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .ai-msg{max-width:88%;padding:12px 14px;border-radius:var(--r);font-size:14px;line-height:1.55;border:1.5px solid var(--line);animation:fadeUp .25s both}
+  .ai-msg.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .ai-msg.bot{align-self:flex-start;background:var(--paper-2)}
+  .ai-msg.bot b,.ai-msg.bot strong{color:var(--accent-2)}
+  .ai-msg.bot ul{margin:8px 0 4px 16px}
+  .ai-msg.bot li{margin:3px 0}
+  .ai-msg.err{align-self:flex-start;border-color:var(--accent);color:var(--accent);font-family:var(--mono);font-size:11.5px}
+  .ai-typing{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:8px 2px;display:none}
+  .ai-typing.on{display:block}
+  .ai-typing span{animation:aiPulse 1.2s infinite}
+
+  .ai-sugs{padding:0 18px 10px;display:flex;gap:7px;flex-wrap:wrap}
+  .ai-sug{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+    border:1.5px solid var(--line);border-radius:30px;padding:7px 11px;cursor:pointer;
+    background:var(--paper);transition:.14s;
+  }
+  .ai-sug:hover{background:var(--accent-2);color:var(--paper);border-color:var(--accent-2)}
+
+  .ai-inrow{display:flex;gap:9px;padding:13px 16px;border-top:1.5px solid var(--line);background:var(--paper-2)}
+  .ai-input{
+    flex:1;border:1.5px solid var(--line);border-radius:var(--r);background:var(--paper);
+    font-family:var(--sans);font-size:14px;padding:11px 13px;outline:none;color:var(--ink);resize:none;max-height:110px;
+  }
+  .ai-input:focus{border-color:var(--accent)}
+  .ai-send{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);
+    padding:0 16px;cursor:pointer;transition:.16s;flex:none;
+  }
+  .ai-send:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+  .ai-send:disabled{opacity:.4;cursor:not-allowed}
+
+  .ai-note{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:0 16px 10px;background:var(--paper-2)}
+
+  @media(max-width:520px){
+    .ai-panel{right:10px;bottom:10px;width:calc(100vw - 20px);height:calc(100vh - 70px)}
+    .ai-fab{right:14px;bottom:14px}
+  }
+  @media print{.ai-fab,.ai-panel{display:none !important}}
+</style>
+
+<!-- ---- markup ---- -->
+<button class="ai-fab" id="aiFab"><span class="dot"></span>Ask the Counsellor</button>
+
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI career counsellor">
+  <div class="ai-head">
+    <div class="mark">C</div>
+    <div class="t">
+      <h4>Compass Counsellor</h4>
+      <div class="s" id="aiStatus">AI guide · knows this site's 100+ careers</div>
+    </div>
+    <button class="ai-close" id="aiClose" aria-label="Close">×</button>
+  </div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-typing" id="aiTyping"><span>Thinking…</span></div>
+  <div class="ai-sugs" id="aiSugs"></div>
+  <div class="ai-inrow">
+    <textarea class="ai-input" id="aiInput" rows="1" placeholder="Ask anything about careers, exams, colleges…"></textarea>
+    <button class="ai-send" id="aiSend">Send</button>
+  </div>
+  <div class="ai-note">AI guidance, not a verdict — verify exam dates &amp; cut-offs officially</div>
+</div>
+
+<script>
+(function(){
+  /* ================= CONFIG =================
+     Inside Claude.ai artifacts this endpoint works with no key.
+     On the live site, deploy the Cloudflare Worker proxy (see the
+     comment block at the bottom) and set AI_ENDPOINT to its URL,
+     e.g. "https://compass-ai.YOURNAME.workers.dev"           */
+  const AI_ENDPOINT = "/.netlify/functions/counsellor";  // Netlify Function proxy (see netlify/functions/counsellor.js)
+  const AI_MODEL    = "claude-sonnet-4-6";
+  const MAX_TURNS   = 12;           // conversation memory (pairs kept)
+
+  /* ================= CONTEXT BUILDERS ================= */
+  function careerCatalog(){
+    // Compact grounding: the AI answers from THIS data, not from guesswork
+    try{
+      return CAREERS.map(c =>
+        `${c.n} [${CATS[c.c]}] | degree: ${c.dg} | exam: ${c.ex} | colleges: ${c.co} | salary: ₹${c.sal} | demand: ${c.dem} | growth: ${c.gr} | skills: ${c.sk}`
+      ).join("\n");
+    }catch(e){ return "(career database unavailable)"; }
+  }
+
+  function studentProfile(){
+    // Personalisation: read live results if the assessment is done
+    try{
+      if (typeof LASTP === "undefined" || !LASTP || !LASTMATCH) return null;
+      const topAx = AX.slice().sort((a,b)=>LASTP.ax[b]-LASTP.ax[a]).slice(0,4)
+        .map(a=>`${AXLBL[a]} ${LASTP.ax[a]}%`).join(", ");
+      const lowAx = AX.slice().sort((a,b)=>LASTP.ax[a]-LASTP.ax[b]).slice(0,2)
+        .map(a=>`${AXLBL[a]} ${LASTP.ax[a]}%`).join(", ");
+      const topDom = Object.keys(DOMAINS).sort((a,b)=>LASTP.dom[b]-LASTP.dom[a]).slice(0,4)
+        .map(d=>`${DOMAINS[d]} ${LASTP.dom[d]}%`).join(", ");
+      const matches = LASTMATCH.slice(0,6).map(m=>`${m.c.n} (fit ${m.fit})`).join(", ");
+      const ap = Object.entries(LASTP.ap).map(([k,v])=>`${k} ${v}%`).join(", ");
+      return `ASSESSMENT COMPLETED. Strongest work-axes: ${topAx}. Lower axes: ${lowAx}. Top interests: ${topDom}. Aptitude self-ratings: ${ap}. Risk-comfort: ${LASTP.ax.rsk}%. Independence: ${LASTP.ax.ind}%. Top career matches: ${matches}.`;
+    }catch(e){ return null; }
+  }
+
+  function systemPrompt(){
+    const prof = studentProfile();
+    return [
+      "You are the Compass Counsellor — the in-site AI career guide for Career Compass, a career-discovery platform for Indian students after Class 12 Science, and their parents.",
+      "",
+      "PERSONALITY: Warm, direct, encouraging but honest. Like a great school counsellor who knows the Indian education system inside out. Short paragraphs. No corporate fluff.",
+      "",
+      "RULES:",
+      "1. Ground answers in the CAREER DATABASE below whenever the question touches a career it contains. Quote its exam, degree, college and salary data rather than inventing your own.",
+      "2. If the student has completed the assessment (profile below), personalise every answer to their actual strengths, interests and matches. Refer to them naturally: 'given your strong analytical score…'",
+      "3. If they have NOT completed it and ask a personal question ('what should I do?'), give a useful general answer, then gently suggest taking the site's assessment for a personalised one.",
+      "4. Be honest about trade-offs, difficulty and competition (e.g. UPSC/NEET odds). Never promise outcomes.",
+      "5. Exam dates, cut-offs and fees change — advise verifying on official websites (nta.ac.in, upsc.gov.in, etc.).",
+      "6. You are a guide, not a verdict. Encourage discussing big decisions with parents, teachers or a professional counsellor. You cannot diagnose mental-health issues; if a student seems distressed, respond with care and suggest talking to a trusted adult or professional.",
+      "7. Keep answers under ~200 words unless the question genuinely needs more. Use **bold** for career names and exams. Use short bullet lists where helpful.",
+      "8. Indian context always: INR salaries, Indian exams/colleges, Indian job market.",
+      "",
+      prof ? "STUDENT PROFILE:\n" + prof : "STUDENT PROFILE: Assessment not yet completed.",
+      "",
+      "CAREER DATABASE (name [family] | route | pay | outlook):",
+      careerCatalog()
+    ].join("\n");
+  }
+
+  /* ================= UI WIRING ================= */
+  const fab=document.getElementById('aiFab'), panel=document.getElementById('aiPanel'),
+        body=document.getElementById('aiBody'), input=document.getElementById('aiInput'),
+        send=document.getElementById('aiSend'), typing=document.getElementById('aiTyping'),
+        sugs=document.getElementById('aiSugs'), status=document.getElementById('aiStatus');
+
+  let history=[];   // [{role, content}] — sent with every request (Claude is stateless)
+  let busy=false;
+
+  const SUGGESTIONS_NEW=[
+    "Engineering vs medicine — how do I choose?",
+    "Careers in AI after 12th Science?",
+    "What if I don't crack JEE or NEET?",
+    "High-paying careers without coding?"
+  ];
+  const SUGGESTIONS_DONE=[
+    "Explain my top match — is it right for me?",
+    "Compare my top 2 career matches",
+    "What should I do in the next 3 months?",
+    "How do I talk to my parents about this?"
+  ];
+
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function md(s){
+    // minimal markdown: bold, bullets, line breaks
+    let h=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+    const lines=h.split("\n"); let out="",inList=false;
+    for(const ln of lines){
+      const m=ln.match(/^\s*[-•]\s+(.*)/);
+      if(m){ if(!inList){out+="<ul>";inList=true;} out+="<li>"+m[1]+"</li>"; }
+      else { if(inList){out+="</ul>";inList=false;} if(ln.trim())out+="<p style='margin:6px 0'>"+ln+"</p>"; }
+    }
+    if(inList)out+="</ul>";
+    return out;
+  }
+  function addMsg(role,text,isErr){
+    const d=document.createElement('div');
+    d.className='ai-msg '+(isErr?'err':(role==='user'?'user':'bot'));
+    d.innerHTML=(role==='user')?esc(text):md(text);
+    body.appendChild(d); body.scrollTop=body.scrollHeight;
+  }
+  function renderSugs(){
+    const done = (typeof LASTP!=="undefined" && LASTP);
+    const list = done?SUGGESTIONS_DONE:SUGGESTIONS_NEW;
+    sugs.innerHTML=list.map(s=>`<div class="ai-sug">${s}</div>`).join('');
+    sugs.querySelectorAll('.ai-sug').forEach(el=>el.addEventListener('click',()=>{ input.value=el.textContent; submit(); }));
+    status.textContent = done ? "AI guide · reading your assessment profile" : "AI guide · knows this site's 100+ careers";
+  }
+  function greet(){
+    if(body.children.length) return;
+    const done=(typeof LASTP!=="undefined" && LASTP);
+    addMsg('bot', done
+      ? "Hi! I've read your assessment profile and your career matches. Ask me anything — why a match fits, how two options compare, what to do next, or how to talk it through with your parents."
+      : "Hi! I'm the Compass Counsellor. Ask me anything about careers after 12th Science — exams, colleges, salaries, backup plans. **Tip:** complete the assessment above and my answers become personalised to *your* profile.");
+  }
+
+  fab.addEventListener('click',()=>{ panel.classList.add('open'); fab.style.display='none'; renderSugs(); greet(); input.focus(); });
+  document.getElementById('aiClose').addEventListener('click',()=>{ panel.classList.remove('open'); fab.style.display='flex'; });
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); submit(); }});
+  send.addEventListener('click',submit);
+
+  /* ================= API CALL ================= */
+  async function submit(){
+    const q=input.value.trim();
+    if(!q || busy) return;
+    input.value=''; addMsg('user',q);
+    history.push({role:"user",content:q});
+    if(history.length>MAX_TURNS*2) history=history.slice(-MAX_TURNS*2);
+    busy=true; send.disabled=true; typing.classList.add('on');
+
+    try{
+      // Guard: the AI runs through a Netlify Function — it can't work
+      // from a local file or a non-Netlify host.
+      if(location.protocol==="file:"){
+        throw {code:"LOCAL_FILE"};
+      }
+      const res=await fetch(AI_ENDPOINT,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          model:AI_MODEL,
+          max_tokens:1000,
+          system:systemPrompt(),
+          messages:history
+        })
+      });
+      if(!res.ok){
+        let detail="";
+        try{ const j=await res.json(); detail=(j&&(j.error&&(j.error.message||j.error)))||JSON.stringify(j); }catch(e){}
+        throw {code:"HTTP",status:res.status,detail:String(detail)};
+      }
+      const data=await res.json();
+      const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+      if(!text) throw {code:"EMPTY"};
+      history.push({role:"assistant",content:text});
+      addMsg('bot',text);
+    }catch(err){
+      history.pop(); // don't poison memory with a failed turn
+      let msg;
+      if(err && err.code==="LOCAL_FILE"){
+        msg="You're opening this file directly from your computer (file://). The AI only works once the site is DEPLOYED ON NETLIFY — upload the whole folder to Netlify and test on your netlify.app link.";
+      } else if(err && err.code==="HTTP" && err.status===404){
+        msg="The AI function wasn't found (404). This means the site isn't running on Netlify yet, or only index.html was uploaded. Fix: deploy the WHOLE FOLDER (with netlify.toml and the netlify/functions folder) to Netlify, then test on your netlify.app link.";
+      } else if(err && err.code==="HTTP" && err.status===500 && /ANTHROPIC_API_KEY/i.test(err.detail||"")){
+        msg="The site is on Netlify but the API key is missing. Fix: Netlify → Site configuration → Environment variables → add ANTHROPIC_API_KEY, then Deploys → Trigger deploy.";
+      } else if(err && err.code==="HTTP" && err.status===401){
+        msg="The API key was rejected (401). Check the ANTHROPIC_API_KEY value in Netlify's environment variables — it should start with sk-ant. After fixing it, trigger a redeploy.";
+      } else if(err && err.code==="HTTP" && err.status===400 && /credit|billing/i.test(err.detail||"")){
+        msg="The API key works but billing isn't set up. Add a payment method at console.anthropic.com, then try again.";
+      } else if(err && err.code==="HTTP"){
+        msg="The AI request failed (HTTP "+err.status+"). "+(err.detail?("Details: "+err.detail.slice(0,180)):"Check Netlify → Logs → Functions → counsellor for the exact error.");
+      } else {
+        msg="Couldn't reach the counsellor — check your internet connection and try again.";
+      }
+      addMsg('bot',msg,true);
+      console.error("AI counsellor error:",err);
+    }finally{
+      busy=false; send.disabled=false; typing.classList.remove('on'); body.scrollTop=body.scrollHeight;
+    }
+  }
+})();
+</script>
+
+<!-- ================================================================
+     CLOUDFLARE WORKER PROXY  (for the LIVE website only)
+     ----------------------------------------------------------------
+     Browsers can't call api.anthropic.com directly from your domain.
+     Fix: a free Cloudflare Worker that holds the API key server-side.
+
+     1. dash.cloudflare.com → Workers → Create → paste the code below
+     2. Settings → Variables → add secret  ANTHROPIC_API_KEY
+        (get a key at console.anthropic.com)
+     3. Deploy, copy the worker URL, and set AI_ENDPOINT above to it.
+
+     ---------------- worker.js ----------------
+     export default {
+       async fetch(request, env) {
+         const cors = {
+           "Access-Control-Allow-Origin": "https://careercompass.in.net",
+           "Access-Control-Allow-Methods": "POST, OPTIONS",
+           "Access-Control-Allow-Headers": "Content-Type",
+         };
+         if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+         if (request.method !== "POST")   return new Response("POST only", { status: 405, headers: cors });
+
+         const body = await request.text();
+         // basic guard: cap payload size
+         if (body.length > 200000) return new Response("Too large", { status: 413, headers: cors });
+
+         const upstream = await fetch("https://api.anthropic.com/v1/messages", {
+           method: "POST",
+           headers: {
+             "Content-Type": "application/json",
+             "x-api-key": env.ANTHROPIC_API_KEY,
+             "anthropic-version": "2023-06-01",
+           },
+           body,
+         });
+         return new Response(upstream.body, {
+           status: upstream.status,
+           headers: { ...cors, "Content-Type": "application/json" },
+         });
+       },
+     };
+     --------------------------------------------
+     Cost control tip: API usage is pay-per-token. Sonnet is a good
+     balance; you can switch AI_MODEL to "claude-haiku-4-5-20251001"
+     for a cheaper counsellor once traffic grows.
+     ================================================================ -->
+</body>
+</html>
